@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/common/Icon";
-import { LogoMagnet } from "./LogoMagnet";
+import { Brand } from "./Brand";
 import { MenuToggle } from "./MenuToggle";
 import { DesktopNav, MobileNavLinks } from "./SiteNav";
 
@@ -13,18 +13,18 @@ export function ContentHeader() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-[#e9e7ed]/90">
+    <header className="site-header sticky top-0 z-50 border-b border-[#e6e4eb]">
       <nav
-        className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-7"
+        className="container-page flex h-16 items-center justify-between gap-4"
         aria-label="Main navigation"
       >
         <Link
           href="/"
           aria-label="CostCalc home"
           onClick={closeMenu}
-          className="brand-link inline-flex items-center leading-none"
+          className="inline-flex shrink-0 items-center leading-none"
         >
-          <LogoMagnet />
+          <Brand />
         </Link>
 
         <DesktopNav />
@@ -32,7 +32,7 @@ export function ContentHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/#estimator"
-            className="hidden min-h-[40px] items-center gap-2 rounded-lg border border-[#d1d5db] bg-[#f3f4f6] px-3 py-2 text-sm font-semibold text-[#4c4854] transition-all duration-200 hover:border-[#c9c5d0] hover:bg-[#e5e7eb] hover:text-[#374151] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] lg:flex"
+            className="btn btn-primary hidden min-h-[38px] px-3.5 py-2 lg:inline-flex"
           >
             <Icon name="calculator" className="h-4 w-4" />
             <span className="whitespace-nowrap">Start free estimate</span>
@@ -40,7 +40,7 @@ export function ContentHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-[#e5e2e9] text-[#393541] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] sm:h-11 sm:w-11 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-[#e0dde7] text-[#322e3b] transition-colors hover:bg-[#f7f6f9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7] lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="content-mobile-menu"
             aria-label="Toggle navigation"
@@ -53,14 +53,14 @@ export function ContentHeader() {
       {menuOpen && (
         <div
           id="content-mobile-menu"
-          className="border-t border-[#ece9ef] bg-white px-5 py-4 lg:hidden"
+          className="border-t border-[#eceaeff0] bg-white lg:hidden"
         >
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-2">
+          <div className="container-page flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto py-4">
             <MobileNavLinks onNavigate={closeMenu} />
             <Link
               href="/#estimator"
               onClick={closeMenu}
-              className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#211e29] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+              className="btn btn-primary mt-2 w-full"
             >
               <Icon name="calculator" className="h-4 w-4" />
               Start free estimate

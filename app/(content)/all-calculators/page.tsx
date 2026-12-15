@@ -114,59 +114,55 @@ export default function AllCalculatorsPage() {
         breadcrumbs={[{ label: "All Calculators" }]}
       />
 
-      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-7 sm:py-16">
+      <div className="container-page py-10 sm:py-12">
         <section aria-labelledby="calculator-list-heading">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2
-                id="calculator-list-heading"
-                className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-              >
+              <h2 id="calculator-list-heading" className="section-title">
                 Project calculators
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b6573] sm:text-base">
+              <p className="section-lead mt-2 max-w-2xl">
                 All eight categories open the same free estimator with the
                 matching starting point selected.
               </p>
             </div>
-            <Link
-              href="/#estimator"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-            >
+            <Link href="/#estimator" className="btn btn-primary shrink-0">
               Start from scratch
               <Icon name="arrow-right" className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-7 grid gap-4 md:grid-cols-2">
             {calculators.map(({ link, category }) => (
               <article
                 key={link.categoryId}
                 id={link.slug}
-                className="scroll-mt-24 rounded-[22px] border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-6"
+                className="card flex flex-col scroll-mt-24 p-5 sm:p-6"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#f0edff] text-[#6551d3]">
+                  <span className="icon-tile h-11 w-11">
                     <Icon name={category.icon} className="h-5 w-5" />
                   </span>
-                  <span className="rounded-full bg-[#f7f5ff] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6a55d6]">
+                  <span className="badge bg-[#f1eeff] text-[#5743b8]">
                     Free
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold tracking-[-0.03em] text-[#302c37]">
+                <h3 className="mt-4 text-lg font-bold tracking-[-0.02em] text-[#1c1a22]">
                   {link.label}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#77727e]">
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#67626f]">
                   {category.description} You can start with a short description
                   and refine the size, quality and location as you go.
                 </p>
-                <p className="mt-4 rounded-xl bg-[#faf9fc] px-3.5 py-3 text-xs leading-5 text-[#6b6573]">
-                  <span className="font-bold text-[#4c4854]">Example brief:</span>{" "}
+                <p className="mt-4 rounded-lg bg-[#f8f7fa] px-3.5 py-3 text-xs leading-5 text-[#5f5a68]">
+                  <span className="font-semibold text-[#3d3947]">
+                    Example brief:
+                  </span>{" "}
                   {category.example}
                 </p>
                 <Link
                   href={link.href}
-                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl text-sm font-bold text-[#5b48c9] underline-offset-4 transition-colors hover:text-[#4636a6] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                  className="mt-4 inline-flex min-h-[40px] items-center gap-2 self-start rounded-lg text-sm font-semibold text-[#5743d6] underline-offset-4 transition-colors hover:text-[#4636a6] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
                 >
                   Open the {link.shortLabel.toLowerCase()} calculator
                   <Icon name="arrow-right" className="h-4 w-4" />
@@ -176,26 +172,20 @@ export default function AllCalculatorsPage() {
           </div>
         </section>
 
-        <section aria-labelledby="included-heading" className="mt-14 sm:mt-20">
-          <h2
-            id="included-heading"
-            className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-          >
+        <section aria-labelledby="included-heading" className="mt-12 sm:mt-16">
+          <h2 id="included-heading" className="section-title">
             What each estimate includes
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {included.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-[20px] border border-[#e7e4eb] bg-white p-5"
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e8f8f1] text-[#258764]">
+              <div key={item.title} className="card p-5">
+                <span className="icon-tile">
                   <Icon name={item.icon} className="h-4 w-4" />
                 </span>
-                <h3 className="mt-4 text-sm font-bold text-[#302c37]">
+                <h3 className="mt-4 text-sm font-bold text-[#1c1a22]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-6 text-[#77727e]">
+                <p className="mt-1.5 text-sm leading-6 text-[#67626f]">
                   {item.text}
                 </p>
               </div>
@@ -205,24 +195,21 @@ export default function AllCalculatorsPage() {
 
         <section
           aria-labelledby="numbers-heading"
-          className="mt-14 rounded-[24px] border border-[#e7e4eb] bg-white p-6 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:mt-20 sm:p-9"
+          className="card mt-12 p-5 sm:mt-16 sm:p-8"
         >
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <h2
-                id="numbers-heading"
-                className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-              >
+              <h2 id="numbers-heading" className="section-title">
                 Where the numbers come from
               </h2>
-              <p className="mt-3 text-sm leading-7 text-[#6b6573] sm:text-base">
+              <p className="section-lead mt-3">
                 The model reads your description and extracts requirements. It
                 does not choose a price. Amounts are calculated from rate cards
                 in the app, then adjusted for size, quality and location.
               </p>
               <Link
                 href="/blog/how-costcalc-uses-ai"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#5b48c9] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#5743d6] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
               >
                 Read how the AI works
                 <Icon name="arrow-right" className="h-4 w-4" />
@@ -244,14 +231,14 @@ export default function AllCalculatorsPage() {
                 },
               ].map((item, index) => (
                 <li key={item.title} className="flex gap-3">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#211e29] text-xs font-bold text-white">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#17151c] text-xs font-bold text-white">
                     {index + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-[#302c37]">
+                    <p className="text-sm font-bold text-[#1c1a22]">
                       {item.title}
                     </p>
-                    <p className="mt-1 text-sm leading-6 text-[#77727e]">
+                    <p className="mt-1 text-sm leading-6 text-[#67626f]">
                       {item.text}
                     </p>
                   </div>
@@ -261,27 +248,24 @@ export default function AllCalculatorsPage() {
           </div>
         </section>
 
-        <section aria-labelledby="calculators-faq" className="mt-14 sm:mt-20">
-          <h2
-            id="calculators-faq"
-            className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-          >
+        <section aria-labelledby="calculators-faq" className="mt-12 sm:mt-16">
+          <h2 id="calculators-faq" className="section-title">
             Questions about the calculators
           </h2>
           <div className="mt-6 grid gap-3 lg:grid-cols-2">
             {faqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group rounded-2xl border border-[#e7e4eb] bg-white p-5"
+                className="card group p-5"
               >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-bold text-[#302c37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-bold text-[#1c1a22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]">
                   {faq.question}
                   <Icon
                     name="chevron-down"
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9b93ad] transition-transform group-open:rotate-180"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9b95a8] transition-transform group-open:rotate-180"
                   />
                 </summary>
-                <p className="mt-3 text-sm leading-6 text-[#6b6573]">
+                <p className="mt-3 text-sm leading-6 text-[#67626f]">
                   {faq.answer}
                 </p>
               </details>
@@ -289,14 +273,11 @@ export default function AllCalculatorsPage() {
           </div>
         </section>
 
-        <section aria-labelledby="reading-heading" className="mt-14 sm:mt-20">
-          <h2
-            id="reading-heading"
-            className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-          >
+        <section aria-labelledby="reading-heading" className="mt-12 sm:mt-16">
+          <h2 id="reading-heading" className="section-title">
             Before you start
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b6573]">
+          <p className="section-lead mt-2 max-w-2xl">
             These guides explain the biggest cost drivers and how to prepare a
             brief that produces a more useful estimate.
           </p>
@@ -305,18 +286,18 @@ export default function AllCalculatorsPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-[20px] border border-[#e7e4eb] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#cec7ec] hover:shadow-[0_16px_36px_rgba(46,38,77,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                className="card group flex flex-col p-5 transition-colors hover:border-[#c9c1ea] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
               >
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6b56d8]">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#6754e7]">
                   {post.category}
                 </p>
-                <h3 className="mt-2 text-base font-bold leading-6 text-[#302c37]">
+                <h3 className="mt-2 text-base font-bold leading-6 text-[#1c1a22]">
                   {post.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#77727e]">
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#67626f]">
                   {post.description}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b48c9]">
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5743d6]">
                   Read the guide
                   <Icon
                     name="arrow-right"

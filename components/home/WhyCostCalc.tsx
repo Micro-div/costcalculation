@@ -5,33 +5,28 @@ import { EstimateActionButton } from "./EstimateActionButton";
 
 export function WhyCostCalc() {
   return (
-    <section
-      id="why-costcalc"
-      className="scroll-mt-20 bg-[#f8f8fb] py-12 sm:py-20"
-    >
-      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 sm:px-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+    <section id="why-costcalc" className="section-pad scroll-mt-20 bg-[#f7f7f9]">
+      <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
         <div>
           <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#6b56d8]">
-              More than a number
-            </p>
+            <p className="eyebrow">More than a number</p>
           </Reveal>
-          <Reveal delay={120} className="mt-3">
-            <h2 className="text-3xl font-bold leading-tight tracking-[-0.045em] text-[#201d27] sm:text-4xl">
+          <Reveal delay={80} className="mt-2">
+            <h2 className="section-title leading-tight">
               Understand the investment before you hire anyone.
             </h2>
           </Reveal>
-          <Reveal delay={240} className="mt-5">
-            <p className="text-base leading-7 text-[#746f7b]">
+          <Reveal delay={160} className="mt-4">
+            <p className="section-lead">
               CostCalc turns a simple project description into a structured
               estimate that makes sense to customers, freelancers and small
               businesses.
             </p>
           </Reveal>
-          <Reveal delay={360} className="mt-7 inline-block">
+          <Reveal delay={240} className="mt-6 inline-block">
             <EstimateActionButton
               label="Create my free estimate"
-              className="group flex items-center gap-2 rounded-xl bg-[#211e29] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#35313e]"
+              className="btn btn-primary"
             />
           </Reveal>
         </div>
@@ -41,43 +36,35 @@ export function WhyCostCalc() {
               icon: "globe" as IconName,
               title: "Localized pricing",
               text: "Costs adapt to the selected country, city, currency and local market conditions.",
-              color: "bg-[#eeeaff] text-[#6651d3]",
             },
             {
               icon: "calculator" as IconName,
               title: "Transparent numbers",
               text: "See labour, tools, contingency, taxes and every other included cost.",
-              color: "bg-[#e8f8f1] text-[#258764]",
             },
             {
               icon: "file-text" as IconName,
               title: "Ready-to-send quotes",
               text: "Edit line items and turn your estimate into a professional PDF quotation.",
-              color: "bg-[#fff3df] text-[#a86b18]",
             },
             {
               icon: "shield" as IconName,
               title: "Confidence included",
               text: "Know how complete the input is and where professional review may still be needed.",
-              color: "bg-[#eaf2ff] text-[#376bb4]",
             },
           ].map((feature, i) => (
-            <Reveal key={feature.title} delay={i * 120}>
-            <div
-              className="h-full rounded-[22px] border border-[#e7e4eb] bg-white p-5 sm:p-6"
-            >
-              <span
-                className={`grid h-11 w-11 place-items-center rounded-2xl ${feature.color}`}
-              >
-                <Icon name={feature.icon} />
-              </span>
-              <h3 className="mt-5 text-base font-bold text-[#312d38]">
-                {feature.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-[#7d7884]">
-                {feature.text}
-              </p>
-            </div>
+            <Reveal key={feature.title} delay={i * 70} className="h-full">
+              <div className="card h-full p-5">
+                <span className="icon-tile">
+                  <Icon name={feature.icon} />
+                </span>
+                <h3 className="mt-4 text-base font-bold text-[#1c1a22]">
+                  {feature.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-6 text-[#67626f]">
+                  {feature.text}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

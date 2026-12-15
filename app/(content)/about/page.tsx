@@ -47,14 +47,17 @@ export default function AboutPage() {
         breadcrumbs={[{ label: "About Us" }]}
       />
 
-      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-7 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-          <div className="space-y-10">
-            <section aria-labelledby="why-costcalc" className="rounded-[24px] border border-[#e7e4eb] bg-white p-6 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9">
-              <h2 id="why-costcalc" className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl">
+      <div className="container-page py-10 sm:py-12">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-8">
+          <div className="space-y-6">
+            <section aria-labelledby="why-costcalc" className="card p-5 sm:p-7">
+              <h2
+                id="why-costcalc"
+                className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
+              >
                 Most budgets start with a guess.
               </h2>
-              <div className="content-prose mt-4">
+              <div className="content-prose mt-3">
                 <p>
                   A project idea can feel concrete long before anyone knows what
                   it costs. The usual next step is a chain of emails, a vague
@@ -73,30 +76,33 @@ export default function AboutPage() {
               </div>
             </section>
 
-            <section aria-labelledby="how-it-works">
-              <h2 id="how-it-works" className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl">
+            <section aria-labelledby="how-it-works" className="card p-5 sm:p-7">
+              <h2
+                id="how-it-works"
+                className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
+              >
                 How the estimator works
               </h2>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-[#6b6573]">
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#67626f] sm:text-base">
                 The process is intentionally simple on the surface. Underneath,
                 the AI and the pricing engine have separate jobs.
               </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {steps.map((step, index) => (
                   <div
                     key={step.title}
-                    className="h-full rounded-[20px] border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]"
+                    className="rounded-xl border border-[#e6e4eb] bg-[#fbfafc] p-4"
                   >
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#efecff] text-[#6651d3]">
-                      <Icon name={step.icon} className="h-5 w-5" />
+                    <span className="icon-tile h-9 w-9">
+                      <Icon name={step.icon} className="h-4 w-4" />
                     </span>
-                    <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[#9b93ad]">
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#7b7682]">
                       Step {index + 1}
                     </p>
-                    <h3 className="mt-1.5 text-base font-bold text-[#302c37]">
+                    <h3 className="mt-1 text-sm font-bold text-[#1c1a22]">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-[#77727e]">
+                    <p className="mt-1.5 text-xs leading-5 text-[#67626f]">
                       {step.text}
                     </p>
                   </div>
@@ -104,8 +110,11 @@ export default function AboutPage() {
               </div>
             </section>
 
-            <section aria-labelledby="different" className="rounded-[24px] border border-[#e7e4eb] bg-white p-6 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9">
-              <h2 id="different" className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl">
+            <section aria-labelledby="different" className="card p-5 sm:p-7">
+              <h2
+                id="different"
+                className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
+              >
                 What we do differently
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -132,14 +141,14 @@ export default function AboutPage() {
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#f0edff] text-[#6551d3]">
+                    <span className="icon-tile h-9 w-9">
                       <Icon name={item.icon} className="h-4 w-4" />
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-[#302c37]">
+                      <h3 className="text-sm font-bold text-[#1c1a22]">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm leading-6 text-[#77727e]">
+                      <p className="mt-1 text-sm leading-6 text-[#67626f]">
                         {item.text}
                       </p>
                     </div>
@@ -148,11 +157,14 @@ export default function AboutPage() {
               </div>
             </section>
 
-            <section aria-labelledby="who-for">
-              <h2 id="who-for" className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl">
+            <section aria-labelledby="who-for" className="card p-5 sm:p-7">
+              <h2
+                id="who-for"
+                className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
+              >
                 Who it is for
               </h2>
-              <div className="content-prose mt-4">
+              <div className="content-prose mt-3">
                 <p>
                   CostCalc is used by people who need a practical number before
                   a formal quote: a small business owner planning a new site, a
@@ -170,8 +182,14 @@ export default function AboutPage() {
               </div>
             </section>
 
-            <section aria-labelledby="not" className="rounded-[24px] border border-[#f0d9b8] bg-[#fffaf2] p-6 sm:p-8">
-              <h2 id="not" className="text-xl font-bold tracking-[-0.03em] text-[#5d431d]">
+            <section
+              aria-labelledby="not"
+              className="rounded-2xl border border-[#f0dfbd] bg-[#fffaf0] p-5 sm:p-7"
+            >
+              <h2
+                id="not"
+                className="text-xl font-bold tracking-[-0.02em] text-[#5d431d]"
+              >
                 What CostCalc is not
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm leading-6 text-[#6d5a3e]">
@@ -182,18 +200,27 @@ export default function AboutPage() {
                   "It is not a substitute for an on-site inspection when physical work is involved.",
                 ].map((item) => (
                   <li key={item} className="flex gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b98a45]" aria-hidden="true" />
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b98a45]"
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}
               </ul>
               <p className="mt-4 text-sm leading-6 text-[#6d5a3e]">
                 You can read the full limits of the service in our{" "}
-                <Link href="/disclaimer" className="font-semibold text-[#8a5a1f] underline underline-offset-2">
+                <Link
+                  href="/disclaimer"
+                  className="font-semibold text-[#8a5a1f] underline underline-offset-2"
+                >
                   Disclaimer
                 </Link>{" "}
                 and{" "}
-                <Link href="/terms-and-conditions" className="font-semibold text-[#8a5a1f] underline underline-offset-2">
+                <Link
+                  href="/terms-and-conditions"
+                  className="font-semibold text-[#8a5a1f] underline underline-offset-2"
+                >
                   Terms and Conditions
                 </Link>
                 .
@@ -201,29 +228,26 @@ export default function AboutPage() {
             </section>
           </div>
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
+            <div className="card p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7b7682]">
                 Try it
               </p>
-              <p className="mt-2 text-sm leading-6 text-[#625d6a]">
+              <p className="mt-2 text-sm leading-6 text-[#67626f]">
                 A first estimate takes a few minutes and does not require an
                 account.
               </p>
-              <Link
-                href="/#estimator"
-                className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-              >
+              <Link href="/#estimator" className="btn btn-primary mt-4 w-full">
                 Start free estimate
                 <Icon name="arrow-right" className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
+            <div className="card p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7b7682]">
                 Go deeper
               </p>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-2.5 space-y-2 text-sm">
                 {[
                   { label: "All calculators", href: "/all-calculators" },
                   { label: "How our AI works", href: "/blog/how-costcalc-uses-ai" },
@@ -233,7 +257,7 @@ export default function AboutPage() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="rounded font-semibold text-[#5b48c9] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                      className="rounded font-semibold text-[#5743d6] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
                     >
                       {link.label}
                     </Link>

@@ -3,8 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8f8fb;
-  --foreground: #1d1b24;
+  --background: #f7f7f9;
+  --surface: #ffffff;
+  --foreground: #1c1a22;
+  --muted: #67626f;
+  --border: #e6e4eb;
+  --brand: #6754e7;
+  --brand-hover: #5743d6;
+  --brand-soft: #f1eeff;
+  --ink: #17151c;
 }
 
 * {
@@ -13,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 80px;
   background: var(--background);
 }
 
@@ -41,38 +48,92 @@ select {
   -webkit-tap-highlight-color: transparent;
 }
 
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
 ::selection {
   color: #241d44;
   background: #dcd4ff;
 }
 
 /* --------------------------------------------------------------------------
-   Sticky header surface
-   --------------------------------------------------------------------------
-   The frosted header used to run a 24px backdrop blur across the full page
-   width on every scroll frame. A smaller blur radius keeps the glass look at
-   a fraction of the cost, and touch/small screens use an almost opaque
-   surface where the blur is both hardest to see and most expensive. */
+   Shared layout and UI primitives
+   -------------------------------------------------------------------------- */
 
-.site-header {
-  background-color: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
-  backdrop-filter: saturate(140%) blur(10px);
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-14 sm:py-20;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-[#6754e7];
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-[-0.03em] text-[#1c1a22] sm:text-3xl;
+  }
+
+  .section-lead {
+    @apply text-sm leading-7 text-[#67626f] sm:text-base;
+  }
+
+  .card {
+    @apply rounded-2xl border border-[#e6e4eb] bg-white;
+  }
+
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7];
+  }
+
+  .btn-primary {
+    @apply bg-[#6754e7] text-white hover:bg-[#5743d6] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply border border-[#dcd9e3] bg-white text-[#3d3947] hover:border-[#c8c2dc] hover:bg-[#f7f6f9] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply text-[#4a4654] hover:bg-[#f2f0f7] hover:text-[#6754e7];
+  }
+
+  .icon-tile {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f1eeff] text-[#6754e7];
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-[#dcd9e3] bg-white px-3.5 py-2.5 text-sm text-[#1c1a22] outline-none transition-colors placeholder:text-[#9b96a3] focus:border-[#6754e7] focus:ring-2 focus:ring-[#6754e7]/15;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
 }
 
-@media (max-width: 767px), (pointer: coarse) {
-  .site-header {
-    background-color: rgba(255, 255, 255, 0.94);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+/* --------------------------------------------------------------------------
+   Sticky header surface
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  background-color: rgba(255, 255, 255, 0.97);
 }
 
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   .site-header {
-    background-color: rgba(255, 255, 255, 0.96);
+    background-color: #ffffff;
   }
 }
 
@@ -86,65 +147,21 @@ select {
 }
 
 /* --------------------------------------------------------------------------
-   Brand, hero and decorative surfaces
+   Brand and estimator surfaces
    -------------------------------------------------------------------------- */
 
-/* Navbar logo: enlarge ONLY while the pointer is genuinely over the logo, and
-   never on touch/small-screen devices where :hover tends to stick. */
-@media (hover: hover) and (pointer: fine) {
-  .brand-link {
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    transform-origin: center;
-  }
-
-  .brand-link:hover {
-    transform: scale(1.04);
-  }
-
-  .brand-link:active {
-    transform: scale(0.97);
-  }
-}
-
 .hero-surface {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(248, 248, 251, 0.9) 78%),
-    #f8f8fb;
-}
-
-.hero-orb {
-  position: absolute;
-  z-index: 0;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.hero-orb-one {
-  top: 9%;
-  right: -10%;
-  width: 430px;
-  height: 430px;
-  background: radial-gradient(circle, rgba(207, 196, 255, 0.34), rgba(207, 196, 255, 0));
-}
-
-.hero-orb-two {
-  bottom: 2%;
-  left: -11%;
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(165, 229, 205, 0.24), rgba(165, 229, 205, 0));
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f9 100%);
 }
 
 .estimator-card {
   isolation: isolate;
 }
 
-/* Each estimator step (describe -> size -> quality -> estimate) fades in
-   instead of swapping abruptly. */
 @keyframes estimatorStepIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -153,62 +170,15 @@ select {
 }
 
 .estimator-step {
-  animation: estimatorStepIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .estimator-step {
-    animation: none;
-  }
+  animation: estimatorStepIn 0.24s ease-out both;
 }
 
 .estimator-card::after {
-  position: absolute;
-  z-index: -1;
-  right: -2rem;
-  bottom: -2rem;
-  width: 12rem;
-  height: 12rem;
-  content: "";
-  border-radius: 9999px;
-  /* A radial gradient gives the same soft halo as the old blurred circle
-     without paying for a filter pass on every raster. */
-  background: radial-gradient(
-    circle,
-    rgba(120, 96, 229, 0.16) 0%,
-    rgba(120, 96, 229, 0) 70%
-  );
-  pointer-events: none;
+  display: none;
 }
 
 .process-line {
   z-index: 0;
-}
-
-.cta-surface {
-  isolation: isolate;
-}
-
-.cta-orb {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.cta-orb-one {
-  top: -100px;
-  right: 6%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(112, 88, 226, 0.3), rgba(112, 88, 226, 0));
-}
-
-.cta-orb-two {
-  bottom: -150px;
-  left: 3%;
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(62, 188, 144, 0.16), rgba(62, 188, 144, 0));
 }
 
 input[type="number"]::-webkit-inner-spin-button,
@@ -219,15 +189,6 @@ input[type="number"]::-webkit-outer-spin-button {
 
 input[type="number"] {
   appearance: textfield;
-}
-
-@media (max-width: 639px) {
-  .hero-orb-one {
-    top: 3%;
-    right: -60%;
-    width: 360px;
-    height: 360px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -244,11 +205,8 @@ input[type="number"] {
     animation-iteration-count: 1 !important;
   }
 
-  .brand-link,
-  .brand-link:hover,
-  .brand-link:active {
-    transform: none;
-    transition: none;
+  .estimator-step {
+    animation: none;
   }
 }
 
@@ -311,34 +269,33 @@ input[type="number"] {
 @keyframes chat-panel-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes chat-panel-out {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(10px);
   }
 }
 
 .chat-panel {
-  animation: chat-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: chat-panel-in 180ms ease-out;
 }
 
 .chat-panel--closing {
-  animation: chat-panel-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: chat-panel-out 160ms ease-in forwards;
 }
 
-/* History modal: centered, smooth open/close plus backdrop fade. */
 @keyframes history-backdrop-in {
   from {
     opacity: 0;
@@ -360,115 +317,89 @@ input[type="number"] {
 @keyframes history-modal-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes history-modal-out {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(8px);
   }
 }
 
 .history-backdrop {
-  animation: history-backdrop-in 200ms ease-out;
+  animation: history-backdrop-in 160ms ease-out;
 }
 
 .history-backdrop--closing {
-  animation: history-backdrop-out 200ms ease-in forwards;
+  animation: history-backdrop-out 160ms ease-in forwards;
 }
 
 .history-modal {
-  animation: history-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: history-modal-in 180ms ease-out;
 }
 
 .history-modal--closing {
-  animation: history-modal-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: history-modal-out 160ms ease-in forwards;
 }
 
-/* Mobile/tablet dismiss cross: pop in on drag, shrink out on drop. */
+/* Mobile/tablet dismiss cross. */
 @keyframes dismiss-cross-in {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(12px) scale(0.55);
+    transform: translateX(-50%) translateY(10px) scale(0.7);
   }
   to {
-    opacity: 0.92;
+    opacity: 1;
     transform: translateX(-50%) translateY(0) scale(1);
   }
 }
 
 @keyframes dismiss-cross-out {
-  0% {
-    opacity: 0.9;
+  from {
+    opacity: 1;
     transform: translateX(-50%) scale(1);
   }
-  40% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.18);
-  }
-  100% {
+  to {
     opacity: 0;
-    transform: translateX(-50%) scale(0.3);
+    transform: translateX(-50%) scale(0.7);
   }
 }
 
 .dismiss-cross {
-  animation: dismiss-cross-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dismiss-cross-in 160ms ease-out;
 }
 
 .dismiss-cross--closing {
-  animation: dismiss-cross-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: dismiss-cross-out 160ms ease-in forwards;
 }
 
-/* Chat launcher shrink-out after a successful estimate. */
 @keyframes fab-shrink-out {
-  0% {
+  from {
     opacity: 1;
-    transform: scale(1.12);
+    transform: scale(1);
   }
-  100% {
+  to {
     opacity: 0;
-    transform: scale(0.35);
+    transform: scale(0.5);
   }
 }
 
 .fab-shrink-out {
-  animation: fab-shrink-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards;
-}
-
-/* Chat launcher one-off intro: a single bounce, then it shrinks to its final
-   resting size. The whole button is sized in `em`, so lowering font-size
-   shrinks the icon, dot and padding proportionally. */
-@keyframes fab-bounce-once {
-  0% {
-    transform: translateY(0) scale(1);
-    font-size: 16px;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  38% {
-    transform: translateY(-18px) scale(1.03);
-    font-size: 16px;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
-  }
-  100% {
-    transform: translateY(0) scale(1);
-    font-size: 11.3px;
-  }
+  animation: fab-shrink-out 180ms ease-in forwards;
 }
 
 .fab-bounce-once {
-  animation: fab-bounce-once 950ms both;
-  will-change: transform, font-size;
+  animation: none;
 }
 
 /* Generating overlay */
@@ -483,11 +414,9 @@ input[type="number"] {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 0.25s ease,
-    visibility 0s linear 0.25s;
-  background: rgba(248, 248, 251, 0.32);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+  background: rgba(247, 247, 249, 0.7);
 }
 
 .generating-overlay--visible {
@@ -495,7 +424,7 @@ input[type="number"] {
   visibility: visible;
   pointer-events: auto;
   transition:
-    opacity 0.25s ease,
+    opacity 0.2s ease,
     visibility 0s linear 0s;
 }
 
@@ -503,20 +432,17 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
-  color: #3432ff;
+  gap: 18px;
+  color: #6754e7;
 }
 
-/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe).
-   No permanent `will-change`: it forces a compositor layer for every reveal
-   wrapper, which is exactly what made scrolling expensive. Opacity and
-   transform transitions are already composited on demand. */
+/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe). */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(14px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
 }
 
 .reveal.reveal-visible {
@@ -533,8 +459,7 @@ input[type="number"] {
   .history-modal--closing,
   .dismiss-cross,
   .dismiss-cross--closing,
-  .fab-shrink-out,
-  .fab-bounce-once {
+  .fab-shrink-out {
     animation: none !important;
   }
 
@@ -546,102 +471,6 @@ input[type="number"] {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .group:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    transition: none !important;
-  }
-
-  .group-hover\:scale-\[1\.08\]:hover {
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Image strip (project showcase)
-   -------------------------------------------------------------------------- */
-
-.image-strip {
-  overflow-x: visible;
-  padding-bottom: 8px;
-}
-
-.image-strip-track {
-  display: flex;
-  gap: 1rem;
-  animation: scroll-strip 30s linear infinite;
-}
-
-.image-strip-card {
-  flex: 0 0 280px;
-  aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  overflow: hidden;
-  background: white;
-  box-shadow: 0 7px 25px rgba(34, 29, 49, 0.035);
-  position: relative;
-  z-index: 1;
-  transition: z-index 0s;
-}
-
-.image-strip-card:hover {
-  z-index: 10;
-}
-
-.image-strip-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 20px;
-  opacity: 0.8;
-  transition: transform 1s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-}
-
-.image-strip-card:hover img {
-  transform: scale(1.12);
-  opacity: 1;
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(105, 84, 223, 0.2);
-  border-radius: 20px;
-}
-
-.image-strip:hover .image-strip-track {
-  animation-play-state: paused;
-}
-
-@keyframes scroll-strip {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .image-strip-track {
-    animation: none !important;
-  }
-  .image-strip-card img {
-    transition: none !important;
-  }
-  .image-strip-card:hover img {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-}
-
-@media (min-width: 640px) {
-  .image-strip-card {
-    flex: 0 0 300px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .image-strip-card {
-    flex: 0 0 320px;
   }
 }
 
@@ -656,7 +485,7 @@ input[type="number"] {
   z-index: 200;
   padding: 10px 16px;
   border-radius: 10px;
-  background: #211e29;
+  background: #17151c;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -672,7 +501,7 @@ input[type="number"] {
 }
 
 .content-prose {
-  color: #524d5a;
+  color: #4d4857;
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -686,17 +515,17 @@ input[type="number"] {
 }
 
 .content-prose h2 {
-  margin: 1.9rem 0 0.65rem;
-  color: #2b2732;
+  margin: 1.75rem 0 0.65rem;
+  color: #1c1a22;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .content-prose h3 {
-  margin: 1.5rem 0 0.5rem;
-  color: #332e3b;
+  margin: 1.4rem 0 0.5rem;
+  color: #2a2731;
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.45;
@@ -728,7 +557,7 @@ input[type="number"] {
 }
 
 .content-prose a {
-  color: #5b48c9;
+  color: #5743d6;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -740,7 +569,7 @@ input[type="number"] {
 }
 
 .content-prose strong {
-  color: #2b2732;
+  color: #1c1a22;
   font-weight: 700;
 }
 
@@ -748,8 +577,8 @@ input[type="number"] {
   margin: 1.4rem 0;
   padding: 0.9rem 1.1rem;
   border-left: 3px solid #b9aaf5;
-  border-radius: 0 12px 12px 0;
-  background: #f7f5ff;
+  border-radius: 0 10px 10px 0;
+  background: #f6f4ff;
   color: #4f466d;
 }
 
@@ -761,20 +590,20 @@ input[type="number"] {
   width: 100%;
   margin: 1.4rem 0;
   border-collapse: collapse;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
 }
 
 .content-prose th,
 .content-prose td {
   padding: 0.7rem 0.75rem;
-  border: 1px solid #e7e4eb;
+  border: 1px solid #e6e4eb;
   text-align: left;
   vertical-align: top;
 }
 
 .content-prose th {
   background: #f8f7fa;
-  color: #2b2732;
+  color: #1c1a22;
   font-weight: 700;
 }
 
@@ -784,6 +613,15 @@ input[type="number"] {
   background: #f1eef7;
   color: #4a3c85;
   font-size: 0.9em;
+}
+
+/* Keep wide markdown tables from forcing horizontal page scroll on phones. */
+@media (max-width: 639px) {
+  .content-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 640px) {
@@ -799,4 +637,3 @@ input[type="number"] {
     font-size: 1.1rem;
   }
 }
-

@@ -3,8 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-const fieldClass =
-  "mt-1.5 w-full rounded-xl border border-[#ddd8e4] bg-white px-3.5 py-3 text-sm text-[#2f2a37] shadow-sm outline-none transition focus:border-[#8c7bea] focus:ring-2 focus:ring-[#c9bfff]";
+const fieldClass = "field mt-1.5";
 
 export function ContactForm() {
   const [prepared, setPrepared] = useState(false);
@@ -103,7 +102,7 @@ export function ContactForm() {
         Read our{" "}
         <a
           href="/privacy-policy"
-          className="font-semibold text-[#5b48c9] underline underline-offset-2"
+          className="font-semibold text-[#5743d6] underline underline-offset-2"
         >
           Privacy Policy
         </a>
@@ -113,7 +112,7 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#211e29] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+          className="btn btn-primary"
         >
           Open email draft
         </button>

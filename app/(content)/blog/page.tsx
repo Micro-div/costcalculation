@@ -62,18 +62,15 @@ export default function BlogPage() {
         breadcrumbs={[{ label: "Blog" }]}
       />
 
-      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-7 sm:py-16">
+      <div className="container-page py-10 sm:py-12">
         {featured ? (
           <section aria-labelledby="featured-heading">
-            <h2
-              id="featured-heading"
-              className="text-xs font-bold uppercase tracking-[0.16em] text-[#6b56d8]"
-            >
+            <h2 id="featured-heading" className="eyebrow">
               Latest guide
             </h2>
-            <article className="mt-4 overflow-hidden rounded-[24px] border border-[#e7e4eb] bg-white shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
+            <article className="card mt-3 overflow-hidden">
               <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="relative min-h-[220px] bg-[#efedf3] lg:min-h-[360px]">
+                <div className="relative min-h-[220px] bg-[#efedf3] lg:min-h-[320px]">
                   <Image
                     src={featured.image}
                     alt={featured.imageAlt}
@@ -83,22 +80,22 @@ export default function BlogPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em]">
-                    <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[#6551d3]">
+                <div className="flex flex-col justify-center p-5 sm:p-7 lg:p-8">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em]">
+                    <span className="badge bg-[#f1eeff] px-2.5 py-1 text-[#5743b8]">
                       {featured.category}
                     </span>
-                    <span className="text-[#9b93ad]">{featured.readTime}</span>
+                    <span className="text-[#8b8594]">{featured.readTime}</span>
                   </div>
-                  <h3 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.04em] text-[#201d27] sm:text-3xl">
+                  <h3 className="mt-3 text-xl font-bold leading-tight tracking-[-0.03em] text-[#1c1a22] sm:text-2xl">
                     <Link
                       href={`/blog/${featured.slug}`}
-                      className="rounded transition-colors hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                      className="rounded transition-colors hover:text-[#5743d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
                     >
                       {featured.title}
                     </Link>
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-[#6b6573] sm:text-base sm:leading-7">
+                  <p className="mt-3 text-sm leading-6 text-[#67626f] sm:text-base sm:leading-7">
                     {featured.description}
                   </p>
                   <p className="mt-4 text-xs font-medium text-[#8b8594]">
@@ -106,7 +103,7 @@ export default function BlogPage() {
                   </p>
                   <Link
                     href={`/blog/${featured.slug}`}
-                    className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                    className="btn btn-primary mt-5 w-fit"
                   >
                     Read the guide
                     <Icon name="arrow-right" className="h-4 w-4" />
@@ -117,18 +114,15 @@ export default function BlogPage() {
           </section>
         ) : null}
 
-        <section aria-labelledby="all-posts-heading" className="mt-14">
-          <h2
-            id="all-posts-heading"
-            className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
-          >
+        <section aria-labelledby="all-posts-heading" className="mt-12">
+          <h2 id="all-posts-heading" className="section-title">
             All guides
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {rest.map((post) => (
               <article
                 key={post.slug}
-                className="flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e7e4eb] bg-white shadow-[0_7px_25px_rgba(34,29,49,0.035)]"
+                className="card flex h-full flex-col overflow-hidden"
               >
                 <div className="relative aspect-[16/8] bg-[#efedf3]">
                   <Image
@@ -139,22 +133,22 @@ export default function BlogPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em]">
-                    <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[#6551d3]">
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em]">
+                    <span className="badge bg-[#f1eeff] px-2.5 py-1 text-[#5743b8]">
                       {post.category}
                     </span>
-                    <span className="text-[#9b93ad]">{post.readTime}</span>
+                    <span className="text-[#8b8594]">{post.readTime}</span>
                   </div>
-                  <h3 className="mt-3 text-lg font-bold leading-7 tracking-[-0.03em] text-[#302c37]">
+                  <h3 className="mt-3 text-lg font-bold leading-7 tracking-[-0.02em] text-[#1c1a22]">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="rounded transition-colors hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                      className="rounded transition-colors hover:text-[#5743d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
                     >
                       {post.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-[#77727e]">
+                  <p className="mt-2 flex-1 text-sm leading-6 text-[#67626f]">
                     {post.description}
                   </p>
                   <p className="mt-3 text-xs font-medium text-[#8b8594]">
@@ -168,33 +162,27 @@ export default function BlogPage() {
 
         <section
           aria-labelledby="blog-standards"
-          className="mt-14 rounded-[24px] border border-[#e7e4eb] bg-white p-6 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9"
+          className="card mt-12 p-5 sm:p-8"
         >
           <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
               <h2
                 id="blog-standards"
-                className="text-2xl font-bold tracking-[-0.04em] text-[#201d27]"
+                className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
               >
                 How we write these guides
               </h2>
-              <p className="mt-3 text-sm leading-7 text-[#6b6573]">
+              <p className="section-lead mt-3">
                 Every article is written for someone who has a real decision to
                 make. We explain the cost drivers, avoid guaranteed outcomes and
                 update guides when the underlying pricing assumptions change.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href="/editorial-policy"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#ddd8e4] bg-white px-4 py-2.5 text-sm font-bold text-[#4c4854] transition-colors hover:border-[#cec7ec] hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-              >
+              <Link href="/editorial-policy" className="btn btn-secondary">
                 Editorial Policy
               </Link>
-              <Link
-                href="/all-calculators"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-              >
+              <Link href="/all-calculators" className="btn btn-primary">
                 Browse calculators
                 <Icon name="arrow-right" className="h-4 w-4" />
               </Link>

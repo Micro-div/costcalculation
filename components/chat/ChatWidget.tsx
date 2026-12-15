@@ -568,7 +568,7 @@ export function ChatWidgetComponent({
             // Drop hone par cross ke upar rakho jab tak shrink-out chal raha ho.
             ...(fabDropping ? { zIndex: 96 } : {}),
           }}
-          className={`fab-launcher group fixed bottom-6 right-6 z-[80] grid h-[3.625em] w-[3.625em] touch-none select-none place-items-center rounded-full bg-gradient-to-br from-[#6754e7] to-[#8b5cf6] text-white shadow-[0_12px_34px_rgba(103,84,231,0.45)] transition-[font-size,transform] duration-300 hover:scale-[1.06] active:scale-95 ${fabDropping ? "fab-shrink-out" : ""} ${fabBounced && !fabDropping ? "fab-bounce-once" : ""} ${chatHidden ? "hidden" : ""}`}
+          className={`fab-launcher group fixed bottom-6 right-6 z-[80] grid h-[3.625em] w-[3.625em] touch-none select-none place-items-center rounded-full bg-[#6754e7] text-white shadow-[0_10px_28px_rgba(23,21,28,0.22)] transition-[font-size,transform] duration-300 hover:scale-[1.04] hover:bg-[#5743d6] active:scale-95 ${fabDropping ? "fab-shrink-out" : ""} ${fabBounced && !fabDropping ? "fab-bounce-once" : ""} ${chatHidden ? "hidden" : ""}`}
         >
           <Icon name="bot" className="relative h-[1.5em] w-[1.5em]" />
           <span className="absolute right-[-0.125em] top-[-0.125em] flex h-[0.875em] w-[0.875em]">
@@ -598,7 +598,7 @@ export function ChatWidgetComponent({
         >
           <Icon name="close" className="h-5 w-5 transition-all duration-150" />
           {overCross && (
-            <span className="absolute -top-6 whitespace-nowrap rounded-full bg-black/90 px-2 py-0.5 text-[10px] font-medium text-white shadow-lg">
+            <span className="absolute -top-7 whitespace-nowrap rounded-full bg-black/90 px-2.5 py-1 text-xs font-medium text-white shadow-lg">
               Drop to hide
             </span>
           )}
@@ -610,17 +610,17 @@ export function ChatWidgetComponent({
         <section
           ref={panelRef}
           aria-label="CostCalc assistant"
-          className={`fixed bottom-6 right-6 z-[80] flex h-[min(560px,calc(100vh-3rem))] w-[min(388px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-[#e8e5ed] bg-white shadow-[0_28px_70px_rgba(30,20,60,0.28)] ${closing ? "chat-panel--closing" : "chat-panel"}`}
+          className={`fixed bottom-6 right-6 z-[80] flex h-[min(560px,calc(100vh-3rem))] w-[min(388px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-[#e6e4eb] bg-white shadow-[0_20px_50px_rgba(23,21,28,0.22)] ${closing ? "chat-panel--closing" : "chat-panel"}`}
         >
           {/* Header */}
-          <header className="flex items-center justify-between gap-2 bg-gradient-to-br from-[#6754e7] to-[#8b5cf6] px-4 py-3 text-white">
+          <header className="flex items-center justify-between gap-2 bg-[#6754e7] px-4 py-3 text-white">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15">
                 <Icon name="sparkles" className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold">CostCalc assistant</p>
-                <p className="truncate text-[11px] text-white/80">
+                <p className="truncate text-xs text-white/85">
                   {locationLabelText || "Ask me to price your project"}
                 </p>
               </div>
@@ -680,11 +680,11 @@ export function ChatWidgetComponent({
             {pendingLocationId && (
               <div
                 role="status"
-                className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-[#e4dff8] bg-white px-2.5 py-2 text-[11px] text-[#4f4a57]"
+                className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#e2dcf4] bg-white px-2.5 py-2 text-xs text-[#4f4a57]"
               >
                 <span className="min-w-0 flex-1">
                   Use{" "}
-                  <strong className="font-bold text-[#5b4abe]">
+                  <strong className="font-bold text-[#5743b8]">
                     {locations.find((item) => item.id === pendingLocationId)
                       ?.city ?? "this city"}
                   </strong>{" "}
@@ -696,14 +696,14 @@ export function ChatWidgetComponent({
                     handleLocationChange(pendingLocationId);
                     setPendingLocationId(null);
                   }}
-                  className="rounded-lg bg-[#6754e7] px-2.5 py-1 font-bold text-white transition hover:bg-[#5946d3]"
+                  className="rounded-lg bg-[#6754e7] px-2.5 py-1 font-bold text-white transition-colors hover:bg-[#5743d6]"
                 >
                   Use it
                 </button>
                 <button
                   type="button"
                   onClick={() => setPendingLocationId(null)}
-                  className="rounded-lg border border-[#dedbe5] px-2.5 py-1 font-semibold text-[#5f5b66] transition hover:bg-[#f5f4f7]"
+                  className="rounded-lg border border-[#dcd9e3] px-2.5 py-1 font-semibold text-[#4d4857] transition-colors hover:bg-[#f5f3f8]"
                 >
                   Keep current
                 </button>
@@ -717,7 +717,7 @@ export function ChatWidgetComponent({
             role="log"
             aria-live="polite"
             aria-label="Chat messages"
-            className="flex-1 space-y-3 overflow-y-auto bg-[#fbfaff] px-4 py-4"
+            className="flex-1 space-y-3 overflow-y-auto bg-[#faf9fc] px-4 py-4"
           >
             {messages.map((message) => (
               <div
@@ -728,7 +728,7 @@ export function ChatWidgetComponent({
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm ${
                     message.role === "user"
                       ? "rounded-br-md bg-[#6754e7] text-white"
-                      : "rounded-bl-md border border-[#efeCF5] bg-white text-[#2b2732]"
+                      : "rounded-bl-md border border-[#eae7f0] bg-white text-[#2e2a36]"
                   }`}
                 >
                   <p className="whitespace-pre-wrap break-words">
@@ -741,7 +741,7 @@ export function ChatWidgetComponent({
                         type="button"
                         disabled={creatingBrief !== null}
                         onClick={() => handleCreateEstimate(message.brief ?? "")}
-                        className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#6754e7] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#5643d6] disabled:opacity-60"
+                        className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#6754e7] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#5743d6] disabled:opacity-60"
                       >
                         {creatingBrief === message.brief ? (
                           <>
@@ -762,7 +762,7 @@ export function ChatWidgetComponent({
 
             {thinking && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[#efeCF5] bg-white px-4 py-3 shadow-sm">
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[#eae7f0] bg-white px-4 py-3 shadow-sm">
                   <span className="h-2 w-2 animate-bounce rounded-full bg-[#b8b1d4] [animation-delay:-0.3s]" />
                   <span className="h-2 w-2 animate-bounce rounded-full bg-[#b8b1d4] [animation-delay:-0.15s]" />
                   <span className="h-2 w-2 animate-bounce rounded-full bg-[#b8b1d4]" />
@@ -777,7 +777,7 @@ export function ChatWidgetComponent({
                     key={suggestion}
                     type="button"
                     onClick={() => void sendMessage(suggestion)}
-                    className="rounded-full border border-[#e4e0ee] bg-white px-3 py-1.5 text-left text-[11px] font-medium text-[#5b5570] transition hover:border-[#6754e7] hover:text-[#6754e7]"
+                    className="rounded-full border border-[#e3e0e8] bg-white px-3 py-1.5 text-left text-xs font-medium text-[#5b5570] transition-colors hover:border-[#6754e7] hover:text-[#6754e7]"
                   >
                     {suggestion}
                   </button>
@@ -803,13 +803,13 @@ export function ChatWidgetComponent({
                   ? "Koi tabdeeli batao… e.g. size baro, 3 floors add karo"
                   : "Describe your project…"
               }
-              className="min-w-0 flex-1 rounded-xl border border-[#e8e5ed] bg-[#faf9fc] px-3.5 py-2.5 text-sm text-[#2b2732] outline-none transition focus:border-[#6754e7] focus:bg-white"
+              className="min-w-0 flex-1 rounded-lg border border-[#dcd9e3] bg-[#faf9fc] px-3.5 py-2.5 text-sm text-[#1c1a22] outline-none transition-colors placeholder:text-[#9b96a3] focus:border-[#6754e7] focus:bg-white"
             />
             <button
               type="submit"
               disabled={!input.trim() || thinking}
               aria-label="Send message"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#6754e7] text-white transition hover:bg-[#5643d6] disabled:opacity-50"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#6754e7] text-white transition-colors hover:bg-[#5743d6] disabled:opacity-50"
             >
               <Icon name="arrow-right" className="h-5 w-5" />
             </button>

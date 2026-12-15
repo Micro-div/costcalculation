@@ -4,7 +4,6 @@ import { formatCompactCurrency, formatCurrency, formatDurationRange } from "@/li
 import { CONTINGENCY_RATE, PRICING_META } from "@/lib/pricing";
 import type { EstimateResult as EstimateResultData } from "@/types";
 import { Icon } from "@/components/common/Icon";
-import { GlassyButton } from "@/components/common/GlassyButton";
 
 const pricingUpdatedLabel = new Date(
   `${PRICING_META.lastPricingUpdate}T00:00:00Z`,
@@ -28,35 +27,34 @@ export function EstimateResultSection({
   return (
     <section
       id="estimate-result"
-      className="scroll-mt-8 border-y border-[#e8e5ed] bg-white py-12 sm:py-20"
+      className="scroll-mt-20 border-b border-[#e6e4eb] bg-white py-10 sm:py-14"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-7">
-        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#e9f8f0] px-3 py-1.5 text-xs font-bold text-[#198454]">
+      <div className="container-page">
+        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <span className="badge bg-[#e8f6ef] text-[#187a55]">
               <Icon name="check" className="h-3.5 w-3.5" />
               Estimate ready
-            </div>
-            <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-[-0.045em] text-[#201d27] sm:text-4xl">
+            </span>
+            <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-[-0.03em] text-[#17151c] sm:text-3xl">
               {estimate.projectTitle}
             </h2>
-            <p className="mt-2 text-sm text-[#77727e]">
+            <p className="mt-2 text-sm leading-6 text-[#67626f]">
               {estimate.projectTypeLabel ?? estimate.category.name} ·{" "}
-              {estimate.location.city},{" "}
-              {estimate.location.country} · {estimate.size.name} scope ·{" "}
-              {estimate.complexity} complexity
+              {estimate.location.city}, {estimate.location.country} ·{" "}
+              {estimate.size.name} scope · {estimate.complexity} complexity
             </p>
             {estimate.description.trim() && (
-              <p className="mt-1.5 max-w-2xl truncate text-xs text-[#a19ba8]">
+              <p className="mt-1.5 max-w-2xl truncate text-xs text-[#8b8594]">
                 “{estimate.description.trim()}”
               </p>
             )}
             {estimate.aiSource && (
               <span
-                className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold ${
+                className={`badge mt-3 ${
                   estimate.aiSource === "ai"
-                    ? "bg-[#f0edff] text-[#604fc6]"
-                    : "bg-[#fdf1e3] text-[#a8741a]"
+                    ? "bg-[#f1eeff] text-[#5743b8]"
+                    : "bg-[#fef3e2] text-[#9a6510]"
                 }`}
               >
                 <Icon
@@ -71,31 +69,33 @@ export function EstimateResultSection({
               </span>
             )}
           </div>
-          <div className="flex flex-wrap gap-2.5 print:hidden">
-            <GlassyButton size="sm" onClick={onNewEstimate}>
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <button
+              type="button"
+              onClick={onNewEstimate}
+              className="btn btn-secondary"
+            >
               New estimate
-            </GlassyButton>
+            </button>
             <button
               type="button"
               onClick={onSave}
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-[#ddd9e3] bg-white px-4 py-2.5 text-sm font-bold text-[#4f4a57] transition hover:bg-[#f7f6f8]"
+              className="btn btn-secondary"
             >
               Save
             </button>
             <button
               type="button"
               onClick={onShare}
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-[#ddd9e3] bg-white px-4 py-2.5 text-sm font-bold text-[#4f4a57] transition hover:bg-[#f7f6f8]"
+              className="btn btn-secondary"
             >
-              <span className="flex items-center gap-2">
-                <Icon name="share" className="h-4 w-4" />
-                Share
-              </span>
+              <Icon name="share" className="h-4 w-4" />
+              Share
             </button>
             <button
               type="button"
               onClick={onOpenQuotation}
-              className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6754e7] px-4 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(103,84,231,0.22)] transition hover:bg-[#5946d3]"
+              className="btn btn-primary"
             >
               <Icon name="file-text" className="h-4 w-4" />
               Create quotation
@@ -103,93 +103,89 @@ export function EstimateResultSection({
           </div>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-[1.12fr_0.88fr]">
-          <div className="result-summary relative overflow-hidden rounded-[24px] bg-[#1c1923] p-6 text-white shadow-[0_22px_50px_rgba(31,27,40,0.17)] sm:p-8">
-            <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#725ce5]/25 blur-3xl" />
-            <div className="absolute -bottom-24 left-20 h-52 w-52 rounded-full bg-[#35b98d]/15 blur-3xl" />
-            <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#bdb5dc]">
-                Expected investment
-              </p>
-              <p className="mt-3 text-3xl font-bold tracking-[-0.05em] sm:text-5xl">
-                {formatCurrency(estimate.total, estimate.location)}
-              </p>
-              <p className="mt-2 text-sm text-[#aaa5b3]">
-                A typical project total, including contingency and estimated
-                taxes
-              </p>
+        <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="relative overflow-hidden rounded-2xl bg-[#17151c] p-6 text-white sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#bdb5dc]">
+              Expected investment
+            </p>
+            <p className="mt-2.5 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
+              {formatCurrency(estimate.total, estimate.location)}
+            </p>
+            <p className="mt-2 text-sm text-[#b3aeba]">
+              A typical project total, including contingency and estimated
+              taxes
+            </p>
 
-              <div className="mt-9 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#928ca0]">
-                    Low
-                  </p>
-                  <p className="mt-1 text-base font-bold sm:text-lg">
-                    {formatCompactCurrency(estimate.low, estimate.location)}
-                  </p>
-                </div>
-                <div className="h-px w-5 bg-white/15 sm:w-10" />
-                <div className="min-w-0 text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#b9afe4]">
-                    Typical
-                  </p>
-                  <p className="mt-1 text-base font-bold text-[#d7cef8] sm:text-lg">
-                    {formatCompactCurrency(estimate.total, estimate.location)}
-                  </p>
-                </div>
-                <div className="h-px w-5 bg-white/15 sm:w-10" />
-                <div className="min-w-0 text-right">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#928ca0]">
-                    High
-                  </p>
-                  <p className="mt-1 text-base font-bold sm:text-lg">
-                    {formatCompactCurrency(estimate.high, estimate.location)}
-                  </p>
-                </div>
+            <div className="mt-7 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#b3aeba]">
+                  Low
+                </p>
+                <p className="mt-1 text-base font-bold">
+                  {formatCompactCurrency(estimate.low, estimate.location)}
+                </p>
               </div>
-              <div className="mt-3 h-2 rounded-full bg-white/10">
-                <div className="relative mx-auto h-full w-2/3 rounded-full bg-gradient-to-r from-[#725ce5] to-[#4fd0a5]">
-                  <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#1c1923] bg-white" />
-                </div>
+              <div className="h-px w-4 bg-white/15 sm:w-8" />
+              <div className="min-w-0 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#c8bff0]">
+                  Typical
+                </p>
+                <p className="mt-1 text-base font-bold text-[#d7cef8]">
+                  {formatCompactCurrency(estimate.total, estimate.location)}
+                </p>
               </div>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-[#aaa5b3]">
-                <span className="flex items-center gap-1.5">
-                  <Icon name="globe" className="h-4 w-4 text-[#9481ef]" />
-                  {estimate.location.currency} pricing
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Icon name="clock" className="h-4 w-4 text-[#9481ef]" />
-                  {formatDurationRange(
-                    estimate.durationMin,
-                    estimate.durationMax,
-                    estimate.durationUnit,
-                  )}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Icon name="shield" className="h-4 w-4 text-[#4fd0a5]" />
-                  {estimate.confidence}% confidence
-                </span>
+              <div className="h-px w-4 bg-white/15 sm:w-8" />
+              <div className="min-w-0 text-right">
+                <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#b3aeba]">
+                  High
+                </p>
+                <p className="mt-1 text-base font-bold">
+                  {formatCompactCurrency(estimate.high, estimate.location)}
+                </p>
               </div>
+            </div>
+            <div className="mt-3 h-1.5 rounded-full bg-white/10">
+              <div className="relative mx-auto h-full w-2/3 rounded-full bg-[#8f7df0]">
+                <span className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#17151c] bg-white" />
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs text-[#b3aeba]">
+              <span className="flex items-center gap-1.5">
+                <Icon name="globe" className="h-4 w-4 text-[#a99bf2]" />
+                {estimate.location.currency} pricing
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="clock" className="h-4 w-4 text-[#a99bf2]" />
+                {formatDurationRange(
+                  estimate.durationMin,
+                  estimate.durationMax,
+                  estimate.durationUnit,
+                )}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Icon name="shield" className="h-4 w-4 text-[#6fd0ad]" />
+                {estimate.confidence}% confidence
+              </span>
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#e7e4eb] bg-[#fbfafc] p-5 sm:p-6">
+          <div className="card card-pad bg-[#fbfafc]">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-bold text-[#2b2732]">
+                <p className="text-sm font-bold text-[#1c1a22]">
                   Estimate confidence
                 </p>
-                <p className="mt-1 text-xs leading-5 text-[#817c88]">
+                <p className="mt-1 text-xs leading-5 text-[#7b7682]">
                   Based on project detail, scope and local pricing.
                 </p>
               </div>
               <span
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                className={`badge ${
                   estimate.confidence >= 70
-                    ? "bg-[#e5f6ed] text-[#198454]"
+                    ? "bg-[#e8f6ef] text-[#187a55]"
                     : estimate.confidence >= 50
-                      ? "bg-[#fff4e0] text-[#a8741a]"
-                      : "bg-[#fbe9e7] text-[#b4402e]"
+                      ? "bg-[#fef3e2] text-[#9a6510]"
+                      : "bg-[#fbe9e7] text-[#a83a29]"
                 }`}
               >
                 {estimate.confidence >= 70
@@ -199,89 +195,87 @@ export function EstimateResultSection({
                     : "Low"}
               </span>
             </div>
-            <div className="mt-6 flex items-end gap-3">
-              <p className="text-4xl font-bold tracking-[-0.05em] text-[#27232e]">
+            <div className="mt-5 flex items-end gap-3">
+              <p className="text-4xl font-bold tracking-[-0.04em] text-[#17151c]">
                 {estimate.confidence}%
               </p>
-              <p className="pb-1 text-xs text-[#918c97]">
-                confidence score
-              </p>
+              <p className="pb-1 text-xs text-[#8b8594]">confidence score</p>
             </div>
-            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#e9e6ec]">
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#e9e6ee]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#6a56df] to-[#4bc59c]"
+                className="h-full rounded-full bg-[#6754e7]"
                 style={{ width: `${estimate.confidence}%` }}
               />
             </div>
             {estimate.confidence < 50 && (
-              <p className="mt-3 rounded-xl border border-[#f3d9c8] bg-[#fff6ee] px-3 py-2 text-[11px] font-medium leading-5 text-[#a05a2c]">
+              <p className="mt-3 rounded-lg border border-[#f0dfbd] bg-[#fffaf0] px-3 py-2 text-xs leading-5 text-[#8a5a1f]">
                 Low detail — add more about features, platform and users to
                 sharpen this estimate.
               </p>
             )}
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-[#e7e3eb] bg-white p-3.5">
-                <Icon name="layers" className="h-4 w-4 text-[#6c57db]" />
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-[#9a95a0]">
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-[#e6e4eb] bg-white p-3.5">
+                <Icon name="layers" className="h-4 w-4 text-[#6754e7]" />
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#7b7682]">
                   Scope
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#38343f]">
+                <p className="mt-0.5 text-sm font-bold text-[#2e2a36]">
                   {estimate.size.name}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#e7e3eb] bg-white p-3.5">
-                <Icon name="sparkles" className="h-4 w-4 text-[#39997b]" />
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-[#9a95a0]">
+              <div className="rounded-xl border border-[#e6e4eb] bg-white p-3.5">
+                <Icon name="sparkles" className="h-4 w-4 text-[#187a55]" />
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#7b7682]">
                   Quality
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#38343f]">
+                <p className="mt-0.5 text-sm font-bold text-[#2e2a36]">
                   {estimate.quality.name}
                 </p>
               </div>
             </div>
-            <p className="mt-5 flex items-center gap-1.5 text-[10px] font-medium text-[#9a95a0]">
+            <p className="mt-4 flex items-center gap-1.5 text-xs text-[#8b8594]">
               <Icon name="clock" className="h-3.5 w-3.5" />
               Pricing data updated {pricingUpdatedLabel}
             </p>
           </div>
         </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_8px_30px_rgba(34,29,49,0.04)] sm:p-7">
-            <div className="flex items-center justify-between">
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="card card-pad">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold tracking-[-0.03em] text-[#292530]">
+                <h3 className="text-lg font-bold tracking-[-0.02em] text-[#1c1a22]">
                   Cost breakdown
                 </h3>
-                <p className="mt-1 text-xs text-[#8a8590]">
+                <p className="mt-1 text-xs text-[#7b7682]">
                   Transparent estimate by workstream
                 </p>
               </div>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f0edff] text-[#6652ce]">
+              <span className="icon-tile">
                 <Icon name="calculator" />
               </span>
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-5 space-y-4">
               {estimate.components && estimate.components.length > 0
                 ? estimate.components.map((component) => (
                     <div key={component.name}>
                       <div className="mb-2 flex items-start justify-between gap-4 text-sm">
-                        <div>
-                          <p className="font-semibold text-[#3a3641]">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-[#2e2a36]">
                             {component.name}
                           </p>
-                          <p className="mt-0.5 text-[10px] text-[#96919b]">
+                          <p className="mt-0.5 text-xs text-[#8b8594]">
                             {component.note ? `${component.note} · ` : ""}
                             {component.percentage}% of costs
                           </p>
                         </div>
-                        <p className="whitespace-nowrap font-bold text-[#34303b]">
+                        <p className="whitespace-nowrap font-bold text-[#2e2a36]">
                           {formatCurrency(component.cost, estimate.location)}
                         </p>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-[#f0edf2]">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[#f0eef3]">
                         <div
-                          className="h-full rounded-full bg-[#7560e5]"
+                          className="h-full rounded-full bg-[#6754e7]"
                           style={{
                             width: `${Math.max(8, component.percentage)}%`,
                           }}
@@ -291,27 +285,26 @@ export function EstimateResultSection({
                   ))
                 : estimate.items.map((item) => {
                     const amount = item.quantity * item.rate;
-                    const percentage =
-                      (amount / estimate.subtotal) * 100;
+                    const percentage = (amount / estimate.subtotal) * 100;
                     return (
                       <div key={item.name}>
                         <div className="mb-2 flex items-start justify-between gap-4 text-sm">
-                          <div>
-                            <p className="font-semibold text-[#3a3641]">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[#2e2a36]">
                               {item.name}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-[#96919b]">
+                            <p className="mt-0.5 text-xs text-[#8b8594]">
                               {item.detail} · {percentage.toFixed(0)}% of work
                               costs
                             </p>
                           </div>
-                          <p className="whitespace-nowrap font-bold text-[#34303b]">
+                          <p className="whitespace-nowrap font-bold text-[#2e2a36]">
                             {formatCurrency(amount, estimate.location)}
                           </p>
                         </div>
-                        <div className="h-1.5 overflow-hidden rounded-full bg-[#f0edf2]">
+                        <div className="h-1.5 overflow-hidden rounded-full bg-[#f0eef3]">
                           <div
-                            className="h-full rounded-full bg-[#7560e5]"
+                            className="h-full rounded-full bg-[#6754e7]"
                             style={{ width: `${Math.max(8, percentage)}%` }}
                           />
                         </div>
@@ -319,14 +312,14 @@ export function EstimateResultSection({
                     );
                   })}
             </div>
-            <div className="mt-6 space-y-2.5 border-t border-[#ece9ef] pt-5 text-sm">
-              <div className="flex justify-between text-[#77727e]">
+            <div className="mt-5 space-y-2.5 border-t border-[#eceaeff0] pt-4 text-sm">
+              <div className="flex justify-between gap-4 text-[#67626f]">
                 <span>Contingency ({Math.round(CONTINGENCY_RATE * 100)}%)</span>
-                <span className="font-semibold text-[#4c4853]">
+                <span className="font-semibold text-[#3d3947]">
                   {formatCurrency(estimate.contingency, estimate.location)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#77727e]">
+              <div className="flex justify-between gap-4 text-[#67626f]">
                 <span>
                   Taxes & fees (
                   {(estimate.location.taxRate * 100).toFixed(
@@ -334,11 +327,11 @@ export function EstimateResultSection({
                   )}
                   %)
                 </span>
-                <span className="font-semibold text-[#4c4853]">
+                <span className="font-semibold text-[#3d3947]">
                   {formatCurrency(estimate.taxes, estimate.location)}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 text-base font-bold text-[#2b2732]">
+              <div className="flex justify-between gap-4 pt-2 text-base font-bold text-[#17151c]">
                 <span>Estimated total</span>
                 <span>
                   {formatCurrency(estimate.total, estimate.location)}
@@ -347,35 +340,35 @@ export function EstimateResultSection({
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_8px_30px_rgba(34,29,49,0.04)] sm:p-7">
-            <div className="flex items-center justify-between">
+          <div className="card card-pad">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold tracking-[-0.03em] text-[#292530]">
+                <h3 className="text-lg font-bold tracking-[-0.02em] text-[#1c1a22]">
                   Suggested scope of work
                 </h3>
-                <p className="mt-1 text-xs text-[#8a8590]">
+                <p className="mt-1 text-xs text-[#7b7682]">
                   A practical starting point for your project
                 </p>
               </div>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#e9f8f1] text-[#29926c]">
+              <span className="icon-tile bg-[#e8f6ef] text-[#187a55]">
                 <Icon name="check" />
               </span>
             </div>
-            <div className="mt-6 space-y-3">
+            <div className="mt-5 space-y-2.5">
               {estimate.scope.map((item, index) => (
                 <div
                   key={typeof item === "string" ? item : item.title}
-                  className="flex items-start gap-3 rounded-2xl bg-[#faf9fb] p-3.5"
+                  className="flex items-start gap-3 rounded-xl bg-[#f8f7fa] p-3"
                 >
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[10px] font-bold text-[#6a55d7] shadow-sm">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white text-xs font-bold text-[#6754e7]">
                     {index + 1}
                   </span>
                   <div className="min-w-0 pt-0.5">
-                    <p className="text-sm font-bold leading-5 text-[#3a3641]">
+                    <p className="text-sm font-semibold leading-5 text-[#2e2a36]">
                       {typeof item === "string" ? item : item.title}
                     </p>
                     {typeof item !== "string" && item.description && (
-                      <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-[#8a8590]">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-[#7b7682]">
                         {item.description}
                       </p>
                     )}
@@ -383,8 +376,8 @@ export function EstimateResultSection({
                 </div>
               ))}
             </div>
-            <div className="mt-6 rounded-2xl border border-[#f0dfbd] bg-[#fffaf0] p-4">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#9a681c]">
+            <div className="mt-5 rounded-xl border border-[#f0dfbd] bg-[#fffaf0] p-4">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#8a5a1f]">
                 <Icon name="shield" className="h-4 w-4" />
                 Key assumptions
               </p>
@@ -392,9 +385,9 @@ export function EstimateResultSection({
                 {estimate.assumptions.slice(0, 4).map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-xs leading-5 text-[#746657]"
+                    className="flex items-start gap-2 text-xs leading-5 text-[#6d5a3e]"
                   >
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#c5913f]" />
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#b98a45]" />
                     {item}
                   </li>
                 ))}
@@ -404,48 +397,46 @@ export function EstimateResultSection({
         </div>
 
         {(estimate.risks?.length ?? 0) > 0 && (
-          <div className="mt-5 rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_8px_30px_rgba(34,29,49,0.04)] sm:p-7">
-            <div className="flex items-center justify-between">
+          <div className="card card-pad mt-4">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold tracking-[-0.03em] text-[#292530]">
+                <h3 className="text-lg font-bold tracking-[-0.02em] text-[#1c1a22]">
                   What could change the price
                 </h3>
-                <p className="mt-1 text-xs text-[#8a8590]">
+                <p className="mt-1 text-xs text-[#7b7682]">
                   The estimate can move up or down based on these factors
                 </p>
               </div>
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#fff4e0] text-[#a8741a]">
+              <span className="icon-tile bg-[#fef3e2] text-[#9a6510]">
                 <Icon name="trending" />
               </span>
             </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {estimate.risks.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-[#f0dfbd] bg-[#fffaf0] p-3.5"
+                  className="flex items-start gap-3 rounded-xl border border-[#f0dfbd] bg-[#fffaf0] p-3.5"
                 >
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[#a8741a] shadow-sm">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white text-[#9a6510]">
                     <Icon name="trending" className="h-3.5 w-3.5" />
                   </span>
-                  <p className="pt-0.5 text-xs leading-5 text-[#746657]">
-                    {item}
-                  </p>
+                  <p className="text-xs leading-5 text-[#6d5a3e]">{item}</p>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <div className="mt-5 flex flex-col gap-4 rounded-[22px] border border-[#e8e4ed] bg-[#f8f7fa] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="card mt-4 flex flex-col gap-4 bg-[#fbfafc] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#6a55d7] shadow-sm">
+            <span className="icon-tile h-9 w-9">
               <Icon name="file-text" className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-sm font-bold text-[#35313c]">
+              <p className="text-sm font-bold text-[#1c1a22]">
                 Ready to send this to a client?
               </p>
-              <p className="mt-1 text-xs leading-5 text-[#7e7985]">
+              <p className="mt-1 text-xs leading-5 text-[#67626f]">
                 Create an editable quotation, adjust line items and save it as
                 a PDF.
               </p>
@@ -454,18 +445,18 @@ export function EstimateResultSection({
           <button
             type="button"
             onClick={onOpenQuotation}
-            className="flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#6754e7] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(103,84,231,0.2)] transition hover:bg-[#5946d3] print:hidden"
+            className="btn btn-primary shrink-0 print:hidden"
           >
             <Icon name="file-text" className="h-4 w-4" />
             Build quotation
           </button>
         </div>
 
-        <p className="mt-5 text-center text-[11px] leading-5 text-[#96919c]">
-          This result is a preliminary market estimate based on the
-          information provided and available pricing data. It is not a
-          legally binding quotation. Final prices may change after
-          professional review and confirmation.
+        <p className="mt-4 text-center text-xs leading-5 text-[#8b8594]">
+          This result is a preliminary market estimate based on the information
+          provided and available pricing data. It is not a legally binding
+          quotation. Final prices may change after professional review and
+          confirmation.
         </p>
       </div>
     </section>

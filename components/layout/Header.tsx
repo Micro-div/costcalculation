@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/common/Icon";
 import { useModalA11y } from "@/lib/useModalA11y";
-import { LogoMagnet } from "./LogoMagnet";
+import { Brand } from "./Brand";
 import { MenuToggle } from "./MenuToggle";
 import { DesktopNav, MobileNavLinks } from "./SiteNav";
 import type { HistoryEntry } from "@/types";
@@ -21,9 +21,8 @@ interface HeaderProps {
   onClearHistory: () => void;
 }
 
-// Count badge: light grey, a touch darker on hover.
 const historyBadge =
-  "rounded-full bg-[#efedf3] px-1.5 py-0.5 text-[10px] font-bold text-[#6a6579] transition-colors hover:bg-[#e1dee9]";
+  "rounded-full bg-[#efedf4] px-1.5 py-0.5 text-xs font-bold text-[#5c5764]";
 
 export function Header({
   mobileMenuOpen,
@@ -40,14 +39,12 @@ export function Header({
   const historyDialogRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  // History ko page ke bilkul beech (fixed center) modal ki tarah dikhao.
-  // Khali history hone par bhi panel khule (empty state dikhay).
   const closeHistory = useCallback(() => {
     setHistoryClosing(true);
     window.setTimeout(() => {
       setHistoryOpen(false);
       setHistoryClosing(false);
-    }, 200);
+    }, 160);
   }, []);
 
   useModalA11y(historyDialogRef, closeHistory, undefined, historyOpen);
@@ -67,9 +64,9 @@ export function Header({
 
   return (
     <>
-      <header className="site-header sticky top-0 z-50 border-b border-[#e9e7ed]/90">
+      <header className="site-header sticky top-0 z-50 border-b border-[#e6e4eb]">
         <nav
-          className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 sm:px-7"
+          className="container-page flex h-16 items-center justify-between gap-4"
           aria-label="Main navigation"
         >
           <Link
@@ -82,18 +79,18 @@ export function Header({
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="brand-link inline-flex items-center leading-none"
+            className="inline-flex shrink-0 items-center leading-none"
           >
-            <LogoMagnet />
+            <Brand />
           </Link>
           <DesktopNav />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() =>
                 historyOpen ? closeHistory() : setHistoryOpen(true)
               }
-              className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b56d8] lg:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-[#4d4857] transition-colors hover:bg-[#f3f1f7] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7] lg:inline-flex"
               aria-expanded={historyOpen}
               aria-label="Saved estimates and drafts"
             >
@@ -106,16 +103,16 @@ export function Header({
             <button
               type="button"
               onClick={onEstimateClick}
-              className="hidden items-center gap-2 rounded-lg border border-[#d1d5db] bg-[#f3f4f6] px-3 py-2 text-sm font-semibold text-[#4c4854] transition-all duration-200 hover:border-[#d1d5db] hover:bg-[#e5e7eb] hover:text-[#374151] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] lg:flex"
+              className="btn btn-primary hidden min-h-[38px] px-3.5 py-2 lg:inline-flex"
               aria-label="New estimate"
             >
-              <Icon name="plus" className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+              <Icon name="plus" className="h-4 w-4" />
               <span className="whitespace-nowrap">New estimate</span>
             </button>
             <button
               type="button"
               onClick={onToggleMobileMenu}
-              className="grid h-10 w-10 place-items-center rounded-xl border border-[#e5e2e9] text-[#393541] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] sm:h-11 sm:w-11 lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-[#e0dde7] text-[#322e3b] transition-colors hover:bg-[#f7f6f9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7] lg:hidden"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation"
             >
@@ -124,8 +121,8 @@ export function Header({
           </div>
         </nav>
         {mobileMenuOpen && (
-          <div className="border-t border-[#ece9ef] bg-white px-5 py-4 lg:hidden">
-            <div className="mx-auto flex max-w-[1200px] flex-col gap-1">
+          <div className="border-t border-[#eceaeff0] bg-white lg:hidden">
+            <div className="container-page flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto py-4">
               <MobileNavLinks onNavigate={onCloseMobileMenu} />
               <button
                 type="button"
@@ -133,7 +130,7 @@ export function Header({
                   onCloseMobileMenu();
                   setHistoryOpen(true);
                 }}
-                className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#4c4854] transition hover:bg-[#f3f1fb] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-[#3d3947] transition-colors hover:bg-[#f4f2f8] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
               >
                 <Icon name="clock" className="h-4 w-4" />
                 History
@@ -147,19 +144,19 @@ export function Header({
                   onCloseMobileMenu();
                   onEstimateClick();
                 }}
-                className="mt-2 flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                className="btn btn-primary mt-2 w-full"
               >
-                Estimate my project
+                <Icon name="plus" className="h-4 w-4" />
+                New estimate
               </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* History modal — page ke bilkul beech (centered), bahar click se smoothly band */}
       {historyOpen && (
         <div
-          className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/25 p-4 backdrop-blur-[2px] ${historyClosing ? "history-backdrop--closing" : "history-backdrop"}`}
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#17151c]/40 p-4 ${historyClosing ? "history-backdrop--closing" : "history-backdrop"}`}
           onPointerDown={closeHistory}
         >
           <div
@@ -169,16 +166,16 @@ export function Header({
             aria-modal="true"
             aria-label="History"
             onPointerDown={(e) => e.stopPropagation()}
-            className={`flex max-h-[80vh] w-[600px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#e8e5ed] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.3)] outline-none ${historyClosing ? "history-modal--closing" : "history-modal"}`}
+            className={`flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#e6e4eb] bg-white shadow-[0_24px_60px_rgba(20,17,28,0.24)] outline-none ${historyClosing ? "history-modal--closing" : "history-modal"}`}
           >
-            <div className="flex items-center justify-between border-b border-[#f0eef3] px-6 py-4">
-              <p className="text-base font-bold text-[#2b2732]">History</p>
+            <div className="flex items-center justify-between border-b border-[#efedf3] px-5 py-4">
+              <p className="text-base font-bold text-[#1c1a22]">History</p>
               <div className="flex items-center gap-3">
                 {history.length > 0 && (
                   <button
                     type="button"
                     onClick={onClearHistory}
-                    className="text-xs font-medium text-[#9a95a0] transition hover:text-[#6754e7]"
+                    className="text-xs font-semibold text-[#7b7682] transition hover:text-[#6754e7]"
                   >
                     Clear all
                   </button>
@@ -186,7 +183,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={closeHistory}
-                  className="grid h-8 w-8 place-items-center rounded-lg text-[#9a95a0] transition hover:bg-[#f5f4f7] hover:text-[#3a3641]"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-[#7b7682] transition hover:bg-[#f4f2f8] hover:text-[#322e3b]"
                   aria-label="Close history"
                 >
                   <Icon name="close" className="h-4 w-4" />
@@ -195,11 +192,11 @@ export function Header({
             </div>
             <div className="max-h-[60vh] overflow-y-auto">
               {history.length === 0 ? (
-                <p className="px-6 py-12 text-center text-sm text-[#9a95a0]">
+                <p className="px-6 py-12 text-center text-sm text-[#7b7682]">
                   No saved estimates or drafts yet.
                 </p>
               ) : (
-                <ul className="divide-y divide-[#f4f2f6]">
+                <ul className="divide-y divide-[#f2f0f5]">
                   {history.map((entry) => (
                     <li key={entry.id} className="group relative">
                       <button
@@ -209,23 +206,23 @@ export function Header({
                           onCloseMobileMenu();
                           closeHistory();
                         }}
-                        className="w-full px-6 py-4 text-left transition hover:bg-[#f8f7fa]"
+                        className="w-full px-5 py-4 pr-12 text-left transition hover:bg-[#f8f7fa]"
                       >
                         <div className="flex items-center gap-2">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                            className={`rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                               entry.type === "estimate"
-                                ? "bg-[#e9f8f0] text-[#198454]"
-                                : "bg-[#fff4e0] text-[#dd8511]"
+                                ? "bg-[#e8f6ef] text-[#187a55]"
+                                : "bg-[#fef3e2] text-[#9a6510]"
                             }`}
                           >
                             {entry.type}
                           </span>
-                          <p className="truncate text-sm font-semibold text-[#3a3641]">
+                          <p className="truncate text-sm font-semibold text-[#322e3b]">
                             {entry.title}
                           </p>
                         </div>
-                        <p className="mt-1 text-xs text-[#9a95a0]">
+                        <p className="mt-1 text-xs text-[#8b8594]">
                           {formatDate(entry.savedAt)}
                         </p>
                       </button>
@@ -235,7 +232,7 @@ export function Header({
                           e.stopPropagation();
                           onDeleteHistory(entry.id);
                         }}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#c5c1cc] opacity-0 transition hover:bg-[#f5f4f7] hover:text-[#6754e7] group-hover:opacity-100"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#b3aeba] opacity-0 transition hover:bg-[#f4f2f8] hover:text-[#6754e7] focus-visible:opacity-100 group-hover:opacity-100"
                         aria-label="Delete entry"
                       >
                         <Icon name="close" className="h-3.5 w-3.5" />

@@ -100,6 +100,9 @@ export function HomeExperience({
 
   return (
     <>
+      <a href="#estimator" className="skip-link">
+        Skip to estimator
+      </a>
       <Header
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
@@ -113,7 +116,7 @@ export function HomeExperience({
 
       <main
         id="top"
-        className="min-h-screen overflow-x-clip bg-[#f8f8fb] text-[#1d1b24]"
+        className="min-h-screen overflow-x-clip bg-[#f7f7f9] text-[#1c1a22]"
       >
         {studio.shareError && (
           <div

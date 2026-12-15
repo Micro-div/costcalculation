@@ -13,7 +13,7 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <ContentHeader />
-      <main id="main-content" className="min-h-screen bg-[#f8f8fb]">
+      <main id="main-content" className="min-h-screen overflow-x-clip bg-[#f7f7f9]">
         {children}
       </main>
       <Footer surface="page" />
