@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CtaBanner from "@/components/CtaBanner";
 import { AnimationSection } from "@/components/home/AnimationSection";
 import { HomeExperience } from "@/components/home/HomeExperience";
@@ -6,6 +7,14 @@ import { ImageCarousel } from "@/components/home/ImageCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { WhyCostCalc } from "@/components/home/WhyCostCalc";
 import { Footer } from "@/components/layout/Footer";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "CostCalc — AI Project Cost Estimator",
+  description:
+    "Describe your project in plain language and get a localized cost range, scope, timeline and editable quotation. Free, no account or credit card needed.",
+  path: "/",
+});
 
 // The page itself is a server component. Only the estimator, chat and modals
 // need client JavaScript; the marketing sections below render on the server.

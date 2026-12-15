@@ -1,30 +1,18 @@
+import Link from "next/link";
 import { Brand } from "./Brand";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { footerColumns } from "@/lib/site";
 
-const linkClass = "text-white/60 transition-colors duration-200 hover:text-white";
+const linkClass =
+  "inline-flex min-h-[44px] items-center text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
 
-const columns = [
-  {
-    title: "Product",
-    links: [
-      { label: "Services", href: "#services" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Why CostCalc", href: "#why-costcalc" },
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
-      { label: "Project showcase", href: "#image-carousel" },
-      { label: "Feature overview", href: "#animation-showcase" },
-      { label: "Start an estimate", href: "#estimator" },
-    ],
-  },
-];
-
-export function Footer() {
+export function Footer({
+  surface = "white",
+}: {
+  surface?: "white" | "page";
+}) {
   return (
-    <footer className="w-full bg-white">
+    <footer className={`w-full ${surface === "page" ? "bg-[#f8f8fb]" : "bg-white"}`}>
       <style>{`
         @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-120px); } }
         @keyframes drop-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
@@ -50,7 +38,7 @@ export function Footer() {
 
       <div className="bg-black text-white">
         <div className="mx-auto max-w-[1200px] px-5 pb-6 sm:px-7">
-          <div className="grid grid-cols-2 items-start gap-x-3 gap-y-6 sm:gap-x-6 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-10">
+          <div className="grid grid-cols-2 items-start gap-x-3 gap-y-6 sm:gap-x-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
             <div className="col-span-2 max-w-sm lg:col-span-1">
               <div className="mb-3 [&_img]:h-12 [&_img]:w-auto [&_img]:brightness-0 [&_img]:invert sm:[&_img]:h-14 lg:[&_img]:h-16">
                 <Brand />
@@ -63,15 +51,15 @@ export function Footer() {
               </div>
             </div>
 
-            {columns.map((column) => (
+            {footerColumns.map((column) => (
               <div key={column.title}>
                 <h2 className="text-xs font-medium text-white sm:text-sm">{column.title}</h2>
                 <ul className="mt-3 space-y-2 break-words text-xs sm:text-sm">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className={`inline-flex min-h-[44px] items-center ${linkClass}`}>
+                      <Link href={link.href} className={linkClass}>
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

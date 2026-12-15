@@ -1,23 +1,62 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd } from "@/components/content/JsonLd";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://costcalculation-two.vercel.app"),
-  title: "CostCalc — Project Cost Estimator",
-  description:
-    "Describe your project and get a localized cost range, detailed scope, timeline and professional quotation in minutes.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "CostCalc — AI Project Cost Estimator",
+    template: "%s | CostCalc",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "CostCalc" }],
+  creator: "CostCalc",
+  publisher: "CostCalc",
+  category: "Business",
   keywords: [
     "project cost estimator",
-    "cost estimation",
+    "AI cost estimation",
     "website cost calculator",
+    "mobile app cost calculator",
     "project quotation",
+    "localized project pricing",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "CostCalc — Project Cost Estimator",
-    description:
-      "Get a clear, localized cost estimate and professional quotation for your next project.",
     type: "website",
-    images: [{ url: "/logo.png" }],
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "CostCalc — AI Project Cost Estimator",
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/logo.png", alt: "CostCalc logo" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CostCalc — AI Project Cost Estimator",
+    description: SITE_DESCRIPTION,
+    images: ["/logo.png"],
+  },
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 
@@ -25,6 +64,33 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#1d1a25",
+};
+
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+      description:
+        "CostCalc turns a plain-language project description into a localized cost range, scope, timeline and editable quotation.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -43,6 +109,7 @@ export default function RootLayout({
             __html: "try{history.scrollRestoration='manual'}catch(e){}",
           }}
         />
+        <JsonLd data={siteSchema} />
         {children}
       </body>
     </html>

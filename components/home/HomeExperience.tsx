@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { GeneratingOverlay } from "@/components/common/GeneratingOverlay";
 import { Toast } from "@/components/common/Toast";
@@ -11,9 +11,9 @@ import { useEstimateStudio } from "@/components/home/useEstimateStudio";
 import { Header } from "@/components/layout/Header";
 import { QuoteModal } from "@/components/quotation/QuoteModal";
 import { ShareModal } from "@/components/share/ShareModal";
-import { countries, locations } from "@/constants";
+import { countries, locations, categories } from "@/constants";
 import { scrollToSection } from "@/lib";
-import type { EstimateResult } from "@/types";
+import type { CategoryId, EstimateResult } from "@/types";
 
 interface HomeExperienceProps {
   /** Server-rendered static sections, placed between the interactive areas. */
@@ -42,6 +42,7 @@ export function HomeExperience({
   const studio = useEstimateStudio();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [titleAnimDone, setTitleAnimDone] = useState(false);
+  const appliedCalculatorQuery = useRef(false);
 
   useEffect(() => {
     const onTitleDone = () => setTitleAnimDone(true);
@@ -49,6 +50,40 @@ export function HomeExperience({
     return () =>
       window.removeEventListener("costcalc:hero-title-done", onTitleDone);
   }, []);
+
+  // Calculator links across the site point to /?calculator=<id>#estimator.
+  // Apply the category once on arrival, then leave the estimator alone.
+  useEffect(() => {
+    const applyCalculator = (search: string, scroll: boolean) => {
+      const params = new URLSearchParams(search);
+      if (params.has("estimate")) return;
+      const id = params.get("calculator");
+      if (!id || !categories.some((category) => category.id === id)) return;
+
+      studio.chooseCategory(id as CategoryId);
+      if (scroll) window.setTimeout(() => scrollToSection("estimator"), 120);
+    };
+
+    if (!appliedCalculatorQuery.current) {
+      appliedCalculatorQuery.current = true;
+      applyCalculator(window.location.search, true);
+    }
+
+    // Navigating from the home page itself keeps this component mounted, so the
+    // effect would not run again. Read the clicked link instead of the URL.
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>('a[href*="calculator="]');
+      if (!anchor) return;
+      const url = new URL(anchor.href, window.location.origin);
+      if (url.origin !== window.location.origin || url.pathname !== "/") return;
+      applyCalculator(url.search, false);
+    };
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [studio]);
 
   return (
     <>

@@ -7,6 +7,7 @@ import { Icon } from "@/components/common/Icon";
 import { useModalA11y } from "@/lib/useModalA11y";
 import { LogoMagnet } from "./LogoMagnet";
 import { MenuToggle } from "./MenuToggle";
+import { DesktopNav, MobileNavLinks } from "./SiteNav";
 import type { HistoryEntry } from "@/types";
 
 interface HeaderProps {
@@ -19,10 +20,6 @@ interface HeaderProps {
   onDeleteHistory: (id: string) => void;
   onClearHistory: () => void;
 }
-
-// Simple "New estimate" as plain text (orange on hover, like other nav links).
-const estimateBtn =
-  "group flex items-center gap-2 text-sm font-semibold text-[#4c4854] transition-colors hover:text-[#ea580c]";
 
 // Count badge: light grey, a touch darker on hover.
 const historyBadge =
@@ -89,50 +86,27 @@ export function Header({
           >
             <LogoMagnet />
           </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <a
-              href="#services"
-              className="whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c]"
+          <DesktopNav />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                historyOpen ? closeHistory() : setHistoryOpen(true)
+              }
+              className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b56d8] lg:inline-flex"
+              aria-expanded={historyOpen}
+              aria-label="Saved estimates and drafts"
             >
-              Services
-            </a>
-            <a
-              href="#how-it-works"
-              className="whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c]"
-            >
-              How it works
-            </a>
-            <a
-              href="#why-costcalc"
-              className="whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#d36931]"
-            >
-              Why CostCalc
-            </a>
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() =>
-                  historyOpen ? closeHistory() : setHistoryOpen(true)
-                }
-                className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c]"
-                aria-expanded={historyOpen}
-                aria-label="Saved estimates and drafts"
-              >
-                <Icon name="clock" className="h-4 w-4" />
-                History
-                {history.length > 0 && (
-                  <span className={historyBadge}>
-                    {history.length}
-                  </span>
-                )}
-              </button>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
+              <Icon name="clock" className="h-4 w-4" />
+              History
+              {history.length > 0 && (
+                <span className={historyBadge}>{history.length}</span>
+              )}
+            </button>
             <button
               type="button"
               onClick={onEstimateClick}
-              className="hidden md:flex items-center gap-2 rounded-lg border border-[#d1d5db] bg-[#f3f4f6] px-3 py-2 text-sm font-semibold text-[#4c4854] transition-all duration-200 hover:border-[#d1d5db] hover:bg-[#e5e7eb] hover:text-[#374151]"
+              className="hidden items-center gap-2 rounded-lg border border-[#d1d5db] bg-[#f3f4f6] px-3 py-2 text-sm font-semibold text-[#4c4854] transition-all duration-200 hover:border-[#d1d5db] hover:bg-[#e5e7eb] hover:text-[#374151] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] lg:flex"
               aria-label="New estimate"
             >
               <Icon name="plus" className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -141,7 +115,7 @@ export function Header({
             <button
               type="button"
               onClick={onToggleMobileMenu}
-              className="grid h-10 w-10 place-items-center rounded-xl border border-[#e5e2e9] text-[#393541] sm:h-11 sm:w-11 md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-[#e5e2e9] text-[#393541] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8] sm:h-11 sm:w-11 lg:hidden"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation"
             >
@@ -150,29 +124,16 @@ export function Header({
           </div>
         </nav>
         {mobileMenuOpen && (
-          <div className="border-t border-[#ece9ef] bg-white px-5 py-4 md:hidden">
+          <div className="border-t border-[#ece9ef] bg-white px-5 py-4 lg:hidden">
             <div className="mx-auto flex max-w-[1200px] flex-col gap-1">
-              {[
-                ["Services", "services"],
-                ["How it works", "how-it-works"],
-                ["Why CostCalc", "why-costcalc"],
-              ].map(([label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={onCloseMobileMenu}
-                  className="rounded-xl px-3 py-3 text-sm font-semibold text-[#4c4854] transition-colors hover:text-[#ea580c]"
-                >
-                  {label}
-                </a>
-              ))}
+              <MobileNavLinks onNavigate={onCloseMobileMenu} />
               <button
                 type="button"
                 onClick={() => {
                   onCloseMobileMenu();
                   setHistoryOpen(true);
                 }}
-                className="flex items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#4c4854] transition hover:bg-[#f3f1fb] hover:text-[#6754e7]"
+                className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[#4c4854] transition hover:bg-[#f3f1fb] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
               >
                 <Icon name="clock" className="h-4 w-4" />
                 History
@@ -186,7 +147,7 @@ export function Header({
                   onCloseMobileMenu();
                   onEstimateClick();
                 }}
-                className="flex items-center gap-2 text-sm font-semibold text-[#4c4854] transition-colors hover:text-[#ea580c] mt-2"
+                className="mt-2 flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
               >
                 Estimate my project
               </button>
