@@ -19,9 +19,9 @@ export default function CtaBanner({
   titleLine2 = "starts with a number.",
   description = "Get a clear localized estimate and see what it takes to bring your project to life.",
   primaryLabel = "Start my free estimate",
-  primaryHref = "/estimate",
+  primaryHref = "/#estimator",
   secondaryLabel = "See how it works",
-  secondaryHref = "#how-it-works",
+  secondaryHref = "/#how-it-works",
 }: CtaBannerProps) {
   return (
     <section
