@@ -116,7 +116,7 @@ export function HomeExperience({
 
       <main
         id="top"
-        className="min-h-screen overflow-x-clip bg-[#f7f7f9] text-[#1c1a22]"
+        className="min-h-screen overflow-x-clip bg-[#f8f8fb] text-[#1d1b24]"
       >
         {studio.shareError && (
           <div

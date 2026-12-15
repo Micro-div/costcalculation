@@ -154,6 +154,36 @@ video {
   background: linear-gradient(180deg, #ffffff 0%, #f7f7f9 100%);
 }
 
+/* Homepage hero keeps its original layered gradient and glow orbs. */
+#top .hero-surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(248, 248, 251, 0.9) 78%),
+    #f8f8fb;
+}
+
+.hero-orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-orb-one {
+  top: 9%;
+  right: -10%;
+  width: 430px;
+  height: 430px;
+  background: radial-gradient(circle, rgba(207, 196, 255, 0.34), rgba(207, 196, 255, 0));
+}
+
+.hero-orb-two {
+  bottom: 2%;
+  left: -11%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(165, 229, 205, 0.24), rgba(165, 229, 205, 0));
+}
+
 .estimator-card {
   isolation: isolate;
 }
@@ -161,7 +191,7 @@ video {
 @keyframes estimatorStepIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -170,11 +200,26 @@ video {
 }
 
 .estimator-step {
-  animation: estimatorStepIn 0.24s ease-out both;
+  animation: estimatorStepIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .estimator-card::after {
-  display: none;
+  position: absolute;
+  z-index: -1;
+  right: -2rem;
+  bottom: -2rem;
+  width: 12rem;
+  height: 12rem;
+  content: "";
+  border-radius: 9999px;
+  /* A radial gradient gives the same soft halo as the old blurred circle
+     without paying for a filter pass on every raster. */
+  background: radial-gradient(
+    circle,
+    rgba(120, 96, 229, 0.16) 0%,
+    rgba(120, 96, 229, 0) 70%
+  );
+  pointer-events: none;
 }
 
 .process-line {
@@ -189,6 +234,15 @@ input[type="number"]::-webkit-outer-spin-button {
 
 input[type="number"] {
   appearance: textfield;
+}
+
+@media (max-width: 639px) {
+  .hero-orb-one {
+    top: 3%;
+    right: -60%;
+    width: 360px;
+    height: 360px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -414,9 +468,11 @@ input[type="number"] {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 0.2s ease,
-    visibility 0s linear 0.2s;
-  background: rgba(247, 247, 249, 0.7);
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+  background: rgba(248, 248, 251, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .generating-overlay--visible {
@@ -424,7 +480,7 @@ input[type="number"] {
   visibility: visible;
   pointer-events: auto;
   transition:
-    opacity 0.2s ease,
+    opacity 0.25s ease,
     visibility 0s linear 0s;
 }
 
@@ -432,17 +488,20 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  color: #6754e7;
+  gap: 22px;
+  color: #3432ff;
 }
 
-/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe). */
+/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe).
+   No permanent `will-change`: it forces a compositor layer for every reveal
+   wrapper, which is exactly what made scrolling expensive. Opacity and
+   transform transitions are already composited on demand. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(28px);
   transition:
-    opacity 0.4s ease-out,
-    transform 0.4s ease-out;
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.reveal-visible {
@@ -471,6 +530,102 @@ input[type="number"] {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .group:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .group-hover\:scale-\[1\.08\]:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Image strip (project showcase)
+   -------------------------------------------------------------------------- */
+
+.image-strip {
+  overflow-x: visible;
+  padding-bottom: 8px;
+}
+
+.image-strip-track {
+  display: flex;
+  gap: 1rem;
+  animation: scroll-strip 30s linear infinite;
+}
+
+.image-strip-card {
+  flex: 0 0 280px;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 7px 25px rgba(34, 29, 49, 0.035);
+  position: relative;
+  z-index: 1;
+  transition: z-index 0s;
+}
+
+.image-strip-card:hover {
+  z-index: 10;
+}
+
+.image-strip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  opacity: 0.8;
+  transition: transform 1s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.image-strip-card:hover img {
+  transform: scale(1.12);
+  opacity: 1;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(105, 84, 223, 0.2);
+  border-radius: 20px;
+}
+
+.image-strip:hover .image-strip-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-strip {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-strip-track {
+    animation: none !important;
+  }
+  .image-strip-card img {
+    transition: none !important;
+  }
+  .image-strip-card:hover img {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .image-strip-card {
+    flex: 0 0 300px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .image-strip-card {
+    flex: 0 0 320px;
   }
 }
 

@@ -27,7 +27,7 @@ export default function Home() {
       howItWorks={<HowItWorks />}
       whyCostCalc={<WhyCostCalc />}
       cta={
-        <div className="container-page pb-14 pt-4 sm:pb-20">
+        <div className="mx-auto mt-10 mb-10 max-w-[1350px] px-5 sm:px-7">
           <CtaBanner primaryHref="/#estimator" />
         </div>
       }
