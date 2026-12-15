@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -65,7 +66,7 @@ function newId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 }
 
-export function ChatWidget({
+export function ChatWidgetComponent({
   countries,
   locations,
   onCreateEstimate,
@@ -818,3 +819,5 @@ export function ChatWidget({
     </>
   );
 }
+
+export const ChatWidget = memo(ChatWidgetComponent);

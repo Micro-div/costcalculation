@@ -4,9 +4,32 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 /**
- * Fade-up on scroll. Elements are visible by default when reduced motion is
- * requested, and if IntersectionObserver is unavailable.
+ * One shared IntersectionObserver for every reveal on the page instead of one
+ * observer per component. Elements are visible by default when reduced motion
+ * is requested, and if IntersectionObserver is unavailable.
  */
+let sharedObserver: IntersectionObserver | null = null;
+const pending = new WeakMap<Element, () => void>();
+
+function getObserver(): IntersectionObserver | null {
+  if (typeof IntersectionObserver === "undefined") return null;
+  if (sharedObserver) return sharedObserver;
+
+  sharedObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        pending.get(entry.target)?.();
+        pending.delete(entry.target);
+        sharedObserver?.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
+
+  return sharedObserver;
+}
+
 export function Reveal({
   children,
   className = "",
@@ -22,28 +45,22 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
+    const observer = getObserver();
     if (
-      typeof IntersectionObserver === "undefined" ||
+      !observer ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       el.classList.add("reveal-visible");
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-
+    pending.set(el, () => el.classList.add("reveal-visible"));
     observer.observe(el);
-    return () => observer.disconnect();
+
+    return () => {
+      pending.delete(el);
+      observer.unobserve(el);
+    };
   }, []);
 
   return (

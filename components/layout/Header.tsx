@@ -67,7 +67,7 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#e9e7ed]/90 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
+      <header className="site-header sticky top-0 z-50 border-b border-[#e9e7ed]/90">
         <nav
           className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 sm:px-7"
           aria-label="Main navigation"

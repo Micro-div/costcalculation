@@ -46,7 +46,6 @@
   position: absolute;
   z-index: -1;
   border-radius: 999px;
-  filter: blur(55px);
   pointer-events: none;
 }
 
@@ -55,7 +54,11 @@
   left: 28%;
   width: 340px;
   height: 220px;
-  background: rgba(169, 104, 255, 0.45);
+  background: radial-gradient(
+    closest-side,
+    rgba(169, 104, 255, 0.45),
+    rgba(169, 104, 255, 0)
+  );
   animation: cc-glow-one 10s ease-in-out infinite alternate;
 }
 
@@ -64,7 +67,11 @@
   bottom: -100px;
   width: 390px;
   height: 260px;
-  background: rgba(183, 222, 255, 0.48);
+  background: radial-gradient(
+    closest-side,
+    rgba(183, 222, 255, 0.48),
+    rgba(183, 222, 255, 0)
+  );
   animation: cc-glow-two 12s ease-in-out infinite alternate;
 }
 
@@ -299,11 +306,10 @@
   height: 72px;
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.19);
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.3),
     0 18px 34px rgba(31, 26, 145, 0.18);
-  backdrop-filter: blur(12px);
   transform: rotate(18deg);
   animation: cc-square-float 5.5s ease-in-out infinite;
 }
@@ -323,8 +329,7 @@
   height: 70px;
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.1);
   animation: cc-circle-float 5s ease-in-out infinite;
 }
 

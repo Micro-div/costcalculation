@@ -24,7 +24,11 @@ export default function CtaBanner({
   secondaryHref = "#how-it-works",
 }: CtaBannerProps) {
   return (
-    <section className="cc-cta" aria-labelledby="cc-cta-title">
+    <section
+      className="cc-cta anim-paused"
+      aria-labelledby="cc-cta-title"
+      data-pause-offscreen
+    >
       <div className="cc-cta__glow cc-cta__glow--one" aria-hidden="true" />
       <div className="cc-cta__glow cc-cta__glow--two" aria-hidden="true" />
       <div className="cc-cta__noise" aria-hidden="true" />

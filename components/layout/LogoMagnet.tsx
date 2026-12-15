@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import { Brand } from "./Brand";
 
+/**
+ * Small "magnet" follow effect for the navbar logo. This used to pull in GSAP
+ * just for two tweens; a tiny requestAnimationFrame spring does the same job
+ * without shipping the animation library to every page.
+ */
 export function LogoMagnet() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -12,40 +16,81 @@ export function LogoMagnet() {
     if (!el) return;
 
     // Skip on touch devices
-    if (window.matchMedia("(hover: none)").matches) return;
+    if (!window.matchMedia("(hover: hover)").matches) return;
 
     // Skip on reduced motion preference
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const offsetX = e.clientX - (rect.left + rect.width / 2);
-      const offsetY = e.clientY - (rect.top + rect.height / 2);
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let velocityX = 0;
+    let velocityY = 0;
+    let frame = 0;
+    let rect = el.getBoundingClientRect();
 
-      gsap.to(el, {
-        x: offsetX * 0.3,
-        y: offsetY * 0.3,
-        duration: 1,
-        ease: "power3.out",
-      });
+    const render = () => {
+      const stiffness = 0.16;
+      const damping = 0.74;
+
+      velocityX = (velocityX + (targetX - x) * stiffness) * damping;
+      velocityY = (velocityY + (targetY - y) * stiffness) * damping;
+      x += velocityX;
+      y += velocityY;
+      el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+
+      const settled =
+        Math.abs(targetX - x) < 0.15 &&
+        Math.abs(targetY - y) < 0.15 &&
+        Math.abs(velocityX) < 0.15 &&
+        Math.abs(velocityY) < 0.15;
+
+      if (settled) {
+        x = targetX;
+        y = targetY;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        el.style.willChange = "";
+        frame = 0;
+        return;
+      }
+
+      frame = requestAnimationFrame(render);
+    };
+
+    const start = () => {
+      if (frame) return;
+      el.style.willChange = "transform";
+      frame = requestAnimationFrame(render);
+    };
+
+    const handleMouseEnter = () => {
+      rect = el.getBoundingClientRect();
+    };
+
+    const handleMouseMove = (event: MouseEvent) => {
+      targetX = (event.clientX - (rect.left + rect.width / 2)) * 0.3;
+      targetY = (event.clientY - (rect.top + rect.height / 2)) * 0.3;
+      start();
     };
 
     const handleMouseLeave = () => {
-      gsap.to(el, {
-        x: 0,
-        y: 0,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.4)",
-      });
+      targetX = 0;
+      targetY = 0;
+      start();
     };
 
+    el.addEventListener("mouseenter", handleMouseEnter);
     el.addEventListener("mousemove", handleMouseMove);
     el.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      el.removeEventListener("mouseenter", handleMouseEnter);
       el.removeEventListener("mousemove", handleMouseMove);
       el.removeEventListener("mouseleave", handleMouseLeave);
-      gsap.killTweensOf(el);
+      if (frame) cancelAnimationFrame(frame);
+      el.style.transform = "";
+      el.style.willChange = "";
     };
   }, []);
 

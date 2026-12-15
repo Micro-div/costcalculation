@@ -1,4 +1,5 @@
 ﻿import type { IconName } from "@/types";
+import Image from "next/image";
 import { Icon } from "@/components/common/Icon";
 import { Reveal } from "@/components/common/Reveal";
 
@@ -60,7 +61,7 @@ const watchCss = `
 /* each layer is its own element, moved on the GPU */
 @keyframes wb-slide { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
 .wb-layer { position: absolute; left: 0; top: 0; width: 200%; height: 100%; display: block;
-            animation: wb-slide linear infinite; will-change: transform; backface-visibility: hidden; }
+            animation: wb-slide linear infinite; backface-visibility: hidden; }
 .wb-layer.wb-rev { animation-direction: reverse; }
 .wb-layer path { shape-rendering: geometricPrecision; }
 /* Speeds matched to the footer waves: 10s / 8s / 6s */
@@ -73,11 +74,18 @@ const watchCss = `
 .wb-strip { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
             height: 34px; line-height: 34px; text-align: center; color: #fff;
             font-weight: 600; font-size: 14.5px; white-space: nowrap;
-            background: #262626; animation: wb-stripFade var(--wb-cycle) ease-in-out infinite; }
+            background: #262626; }
+/* The old version animated background-color, which repainted every frame.
+   A black overlay fading over the base colour looks the same and can be
+   composited on the GPU. */
+.wb-strip::after { content: ""; position: absolute; inset: 0; background: #050505;
+                   opacity: 0; pointer-events: none;
+                   animation: wb-stripFade var(--wb-cycle) ease-in-out infinite; }
+.wb-strip > * { position: relative; z-index: 1; }
 .wb-strip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px;
                     background: linear-gradient(to top, rgba(110,110,110,.6), transparent);
                     animation: wb-shadowFade var(--wb-cycle) ease-in-out infinite; }
-@keyframes wb-stripFade { 0%,20% { background:#262626; } 40%,72% { background:#050505; } 92%,100% { background:#262626; } }
+@keyframes wb-stripFade { 0%,20% { opacity:0; } 40%,72% { opacity:1; } 92%,100% { opacity:0; } }
 @keyframes wb-shadowFade { 0%,20% { opacity:1; } 40%,72% { opacity:0; } 92%,100% { opacity:1; } }
 
 @media (max-width: 860px) {
@@ -91,7 +99,7 @@ const watchCss = `
               padding: 6px 14px; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wb-track, .wb-layer, .wb-strip, .wb-strip::before { animation: none; }
+  .wb-track, .wb-layer, .wb-strip::after, .wb-strip::before { animation: none; }
 }
 `;
 
@@ -117,7 +125,7 @@ function WaveLayers() {
 
 function WatchBanner() {
   return (
-    <div className="wb">
+    <div className="wb anim-paused" data-pause-offscreen>
       <style>{watchCss}</style>
 
       <div className="wb-row">
@@ -125,12 +133,14 @@ function WatchBanner() {
           <div className="wb-track">
             {/* images are listed twice so the scroll loops with no jump */}
             {[...watchImages, ...watchImages].map((img, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 key={i}
                 src={img.src}
                 alt={i < watchImages.length ? img.alt : ""}
                 aria-hidden={i >= watchImages.length}
+                width={156}
+                height={225}
+                sizes="156px"
                 loading="lazy"
               />
             ))}

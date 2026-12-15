@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OffscreenAnimations } from "@/components/common/OffscreenAnimations";
 import { JsonLd } from "@/components/content/JsonLd";
 import {
   SITE_DESCRIPTION,
@@ -111,6 +112,7 @@ export default function RootLayout({
         />
         <JsonLd data={siteSchema} />
         {children}
+        <OffscreenAnimations />
       </body>
     </html>
   );

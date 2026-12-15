@@ -14,6 +14,9 @@ const nextConfig = {
   // The showcase photos are served from Unsplash; Next.js optimizes and
   // caches them through the image pipeline.
   images: {
+    // AVIF first, then WebP: both are materially smaller than JPEG/PNG for the
+    // showcase photos, and Next caches the optimized result.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

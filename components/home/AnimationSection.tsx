@@ -77,8 +77,8 @@ const animationStyles = `
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(105, 84, 223, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(105, 84, 223, 0.4), 0 0 60px rgba(105, 84, 223, 0.2); }
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1.04); }
 }
 
 .animate-float { animation: float 3s ease-in-out infinite; }
@@ -131,7 +131,8 @@ export function AnimationSection() {
   return (
     <section
       id="animation-showcase"
-      className="scroll-mt-20 bg-[#f8f8fb] py-16 sm:py-24"
+      data-pause-offscreen
+      className="anim-paused scroll-mt-20 bg-[#f8f8fb] py-16 sm:py-24"
     >
       <style>{animationStyles}</style>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-7">
@@ -162,7 +163,7 @@ export function AnimationSection() {
               <div
                 key={feature.id}
                 data-id={feature.id}
-                className="group relative rounded-[24px] border border-[#e7e4eb] bg-white p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#cec7ec] hover:shadow-[0_20px_40px_rgba(34,29,49,0.08)]"
+                className="group relative rounded-[24px] border border-[#e7e4eb] bg-white p-6 sm:p-8 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-[#cec7ec] hover:shadow-[0_20px_40px_rgba(34,29,49,0.08)]"
                 style={{
                   transitionDelay: `${index * 100}ms`,
                 }}

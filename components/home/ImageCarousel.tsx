@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Reveal } from "@/components/common/Reveal";
 import { Icon } from "@/components/common/Icon";
 
@@ -50,6 +50,8 @@ const stripImages = [...carouselImages, ...carouselImages];
 export function ImageCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
 
   const goToSlide = useCallback((index: number) => {
     if (isAnimating) return;
@@ -72,17 +74,38 @@ export function ImageCarousel() {
     setTimeout(() => setIsAnimating(false), 500);
   }, [isAnimating]);
 
-  // Auto-advance carousel (skipped when the visitor prefers reduced motion).
+  // Only advance while the carousel is near the viewport. The timer used to
+  // keep re-rendering (and downloading the next slide) while the visitor was
+  // still reading the hero.
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-advance carousel (skipped when reduced motion is requested).
+  useEffect(() => {
+    if (!inView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
-  }, [nextSlide]);
+  }, [inView, nextSlide]);
 
   return (
     <section
+      ref={sectionRef}
       id="image-carousel"
-      className="scroll-mt-20 bg-white py-16 sm:py-24"
+      data-pause-offscreen
+      className="anim-paused scroll-mt-20 bg-white py-16 sm:py-24"
     >
       <Reveal>
         <div className="mx-auto max-w-[1200px] px-5 sm:px-7">
@@ -217,7 +240,7 @@ export function ImageCarousel() {
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes="156px"
+                    sizes="(max-width: 639px) 280px, (max-width: 1023px) 300px, 320px"
                     loading="lazy"
                     className="object-cover"
                   />

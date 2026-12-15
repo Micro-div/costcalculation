@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { GeneratingOverlay } from "@/components/common/GeneratingOverlay";
 import { Toast } from "@/components/common/Toast";
@@ -13,7 +13,7 @@ import { QuoteModal } from "@/components/quotation/QuoteModal";
 import { ShareModal } from "@/components/share/ShareModal";
 import { countries, locations, categories } from "@/constants";
 import { scrollToSection } from "@/lib";
-import type { CategoryId, EstimateResult } from "@/types";
+import type { CategoryId, EstimateResult, LocationId } from "@/types";
 
 interface HomeExperienceProps {
   /** Server-rendered static sections, placed between the interactive areas. */
@@ -43,6 +43,19 @@ export function HomeExperience({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [titleAnimDone, setTitleAnimDone] = useState(false);
   const appliedCalculatorQuery = useRef(false);
+  // Keep the latest category handler without re-binding the document listener
+  // on every keystroke in the estimator.
+  const chooseCategoryRef = useRef(studio.chooseCategory);
+  chooseCategoryRef.current = studio.chooseCategory;
+  // A stable callback lets the memoized chat widget skip unrelated estimator
+  // re-renders while the visitor types.
+  const createEstimateFromChatRef = useRef(studio.createEstimateFromChat);
+  createEstimateFromChatRef.current = studio.createEstimateFromChat;
+  const createEstimateFromChat = useCallback(
+    (text: string, chosenLocationId?: LocationId) =>
+      createEstimateFromChatRef.current(text, chosenLocationId),
+    [],
+  );
 
   useEffect(() => {
     const onTitleDone = () => setTitleAnimDone(true);
@@ -60,7 +73,7 @@ export function HomeExperience({
       const id = params.get("calculator");
       if (!id || !categories.some((category) => category.id === id)) return;
 
-      studio.chooseCategory(id as CategoryId);
+      chooseCategoryRef.current(id as CategoryId);
       if (scroll) window.setTimeout(() => scrollToSection("estimator"), 120);
     };
 
@@ -83,7 +96,7 @@ export function HomeExperience({
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [studio]);
+  }, []);
 
   return (
     <>
@@ -100,7 +113,7 @@ export function HomeExperience({
 
       <main
         id="top"
-        className="min-h-screen overflow-x-hidden bg-[#f8f8fb] text-[#1d1b24]"
+        className="min-h-screen overflow-x-clip bg-[#f8f8fb] text-[#1d1b24]"
       >
         {studio.shareError && (
           <div
@@ -200,7 +213,7 @@ export function HomeExperience({
       <ChatWidget
         countries={countries}
         locations={locations}
-        onCreateEstimate={studio.createEstimateFromChat}
+        onCreateEstimate={createEstimateFromChat}
         bounceOnTitleEnd={titleAnimDone}
       />
     </>

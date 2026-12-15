@@ -47,6 +47,45 @@ select {
 }
 
 /* --------------------------------------------------------------------------
+   Sticky header surface
+   --------------------------------------------------------------------------
+   The frosted header used to run a 24px backdrop blur across the full page
+   width on every scroll frame. A smaller blur radius keeps the glass look at
+   a fraction of the cost, and touch/small screens use an almost opaque
+   surface where the blur is both hardest to see and most expensive. */
+
+.site-header {
+  background-color: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .site-header {
+    background-color: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .site-header {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* Long-running decorative animations are paused while their section is far
+   outside the viewport (see components/common/OffscreenAnimations.tsx). */
+.anim-paused,
+.anim-paused *,
+.anim-paused *::before,
+.anim-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
    Brand, hero and decorative surfaces
    -------------------------------------------------------------------------- */
 
@@ -77,7 +116,6 @@ select {
   position: absolute;
   z-index: 0;
   border-radius: 9999px;
-  filter: blur(2px);
   pointer-events: none;
 }
 
@@ -133,8 +171,13 @@ select {
   height: 12rem;
   content: "";
   border-radius: 9999px;
-  background: rgba(120, 96, 229, 0.08);
-  filter: blur(25px);
+  /* A radial gradient gives the same soft halo as the old blurred circle
+     without paying for a filter pass on every raster. */
+  background: radial-gradient(
+    circle,
+    rgba(120, 96, 229, 0.16) 0%,
+    rgba(120, 96, 229, 0) 70%
+  );
   pointer-events: none;
 }
 
@@ -437,8 +480,11 @@ input[type="number"] {
   align-items: center;
   justify-content: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
   background: rgba(248, 248, 251, 0.32);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -446,7 +492,11 @@ input[type="number"] {
 
 .generating-overlay--visible {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0s;
 }
 
 .generating-content {
@@ -457,14 +507,16 @@ input[type="number"] {
   color: #3432ff;
 }
 
-/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe) */
+/* Scroll-triggered fade-up reveal (all devices, reduced-motion safe).
+   No permanent `will-change`: it forces a compositor layer for every reveal
+   wrapper, which is exactly what made scrolling expensive. Opacity and
+   transform transitions are already composited on demand. */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
     opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .reveal.reveal-visible {
@@ -520,7 +572,6 @@ input[type="number"] {
 .image-strip-track {
   display: flex;
   gap: 1rem;
-  will-change: transform;
   animation: scroll-strip 30s linear infinite;
 }
 

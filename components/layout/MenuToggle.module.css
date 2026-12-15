@@ -22,7 +22,6 @@
   width: calc(40px * var(--mt-scale));
   height: calc(40px * var(--mt-scale));
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
 }
 
 @media (min-width: 640px) {
@@ -37,7 +36,6 @@
   border-radius: 5px;
   background-color: currentColor;
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
 }
 
 /* Declared explicitly so the CSS module always exports `bar1/bar2/bar3`.

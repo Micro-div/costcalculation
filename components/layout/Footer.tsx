@@ -18,7 +18,12 @@ export function Footer({
         @keyframes drop-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
       `}</style>
 
-      <svg viewBox="0 0 120 28" className="-mb-px block w-full" aria-hidden="true">
+      <svg
+        viewBox="0 0 120 28"
+        className="anim-paused -mb-px block w-full"
+        data-pause-offscreen
+        aria-hidden="true"
+      >
         <defs>
           <path
             id="wave"
@@ -26,13 +31,13 @@ export function Footer({
           />
         </defs>
 
-        <use href="#wave" x="0" y="-2" className="fill-black/35 animate-[wave-move_10s_linear_infinite] will-change-transform motion-reduce:animate-none" />
-        <use href="#wave" x="0" y="0" className="fill-black/60 animate-[wave-move_8s_linear_infinite_reverse] will-change-transform motion-reduce:animate-none" />
+        <use href="#wave" x="0" y="-2" className="fill-black/35 animate-[wave-move_10s_linear_infinite] motion-reduce:animate-none" />
+        <use href="#wave" x="0" y="0" className="fill-black/60 animate-[wave-move_8s_linear_infinite_reverse] motion-reduce:animate-none" />
         <g>
-          <circle cx="20" cy="2" r="1.8" className="fill-black animate-[drop-float_3s_ease-in-out_infinite] will-change-transform motion-reduce:animate-none" />
-          <circle cx="25" cy="2.5" r="1.5" className="fill-black/60 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-1.3s] will-change-transform motion-reduce:animate-none" />
-          <circle cx="16" cy="2.8" r="1.2" className="fill-black/35 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-2.6s] will-change-transform motion-reduce:animate-none" />
-          <use href="#wave" x="0" y="1" className="fill-black animate-[wave-move_6s_linear_infinite] will-change-transform motion-reduce:animate-none" />
+          <circle cx="20" cy="2" r="1.8" className="fill-black animate-[drop-float_3s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <circle cx="25" cy="2.5" r="1.5" className="fill-black/60 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-1.3s] motion-reduce:animate-none" />
+          <circle cx="16" cy="2.8" r="1.2" className="fill-black/35 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-2.6s] motion-reduce:animate-none" />
+          <use href="#wave" x="0" y="1" className="fill-black animate-[wave-move_6s_linear_infinite] motion-reduce:animate-none" />
         </g>
       </svg>
 
