@@ -333,7 +333,8 @@ export default function EcommerceWebsiteCostUk() {
           How Much Does a WooCommerce Ecommerce Website Cost in the UK?
         </h2>
         <p>
-          WooCommerce is an open-source ecommerce platform built for WordPress.
+          An open-source e-commerce platform designed for WordPress is called
+          WooCommerce.
           Its core software is{" "}
           <a
             href="https://woocommerce.com/pricing/"
