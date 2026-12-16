@@ -55,7 +55,7 @@ export function ArticleLayout({
 
       <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-7 sm:py-14">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
-          <article className="rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9">
+          <article className="min-w-0 rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9">
             <div className="relative aspect-[16/8] overflow-hidden rounded-2xl bg-[#efedf3]">
               <Image
                 src={post.image}
