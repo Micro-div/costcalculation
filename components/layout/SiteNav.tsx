@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/common/Icon";
 import { calculatorLinks, mainNav } from "@/lib/site";
 
@@ -112,30 +112,19 @@ export function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <div className="hidden items-center gap-7 lg:flex">
-      {mainNav.map((item) =>
-        item.label === "Home" ? (
-          <span key={item.href} className="flex items-center gap-7">
-            <Link
-              href={item.href}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              className={`${desktopLink} ${isActive(pathname, item.href) ? "text-[#6651d3]" : ""}`}
-            >
-              {item.label}
-            </Link>
-            <DesktopCalculators />
-          </span>
-        ) : (
+    <div className="hidden items-center gap-8 lg:flex">
+      {mainNav.map((item) => (
+        <Fragment key={item.href}>
           <Link
-            key={item.href}
             href={item.href}
             aria-current={isActive(pathname, item.href) ? "page" : undefined}
             className={`${desktopLink} ${isActive(pathname, item.href) ? "text-[#6651d3]" : ""}`}
           >
             {item.label}
           </Link>
-        ),
-      )}
+          {item.label === "Home" && <DesktopCalculators />}
+        </Fragment>
+      ))}
     </div>
   );
 }

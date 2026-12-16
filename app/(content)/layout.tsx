@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ContentHeader } from "@/components/layout/ContentHeader";
 import { Footer } from "@/components/layout/Footer";
+import "./content.css";
 
 /**
  * Shared shell for every informational page. The home page keeps its own

@@ -1,0 +1,144 @@
+/* --------------------------------------------------------------------------
+   Content pages (about, policies, blog, calculator directory)
+
+   Loaded only by app/(content)/layout.tsx so article typography never ships
+   with, or leaks onto, the home page.
+   -------------------------------------------------------------------------- */
+
+.content-prose {
+  color: #524d5a;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-prose > :first-child {
+  margin-top: 0;
+}
+
+.content-prose p {
+  margin: 0 0 1rem;
+}
+
+.content-prose h2 {
+  margin: 1.9rem 0 0.65rem;
+  color: #2b2732;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.content-prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: #332e3b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.content-prose ul,
+.content-prose ol {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+}
+
+.content-prose ul {
+  list-style: disc;
+}
+
+.content-prose ol {
+  list-style: decimal;
+}
+
+.content-prose li {
+  margin: 0.35rem 0;
+  padding-left: 0.15rem;
+}
+
+.content-prose li > ul,
+.content-prose li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.content-prose a {
+  color: #5b48c9;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.content-prose a:hover {
+  color: #4636a6;
+}
+
+.content-prose strong {
+  color: #2b2732;
+  font-weight: 700;
+}
+
+.content-prose blockquote {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid #b9aaf5;
+  border-radius: 0 12px 12px 0;
+  background: #f7f5ff;
+  color: #4f466d;
+}
+
+.content-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.content-prose table {
+  width: 100%;
+  margin: 1.4rem 0;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.content-prose th,
+.content-prose td {
+  padding: 0.7rem 0.75rem;
+  border: 1px solid #e7e4eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.content-prose th {
+  background: #f8f7fa;
+  color: #2b2732;
+  font-weight: 700;
+}
+
+.content-prose code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: #f1eef7;
+  color: #4a3c85;
+  font-size: 0.9em;
+}
+
+/* Keep wide markdown tables from forcing horizontal page scroll on phones. */
+@media (max-width: 639px) {
+  .content-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .content-prose {
+    font-size: 1.0125rem;
+  }
+
+  .content-prose h2 {
+    font-size: 1.45rem;
+  }
+
+  .content-prose h3 {
+    font-size: 1.1rem;
+  }
+}

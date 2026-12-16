@@ -86,14 +86,14 @@ export function Header({
           >
             <LogoMagnet />
           </Link>
-          <DesktopNav />
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-8 lg:flex">
+            <DesktopNav />
             <button
               type="button"
               onClick={() =>
                 historyOpen ? closeHistory() : setHistoryOpen(true)
               }
-              className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b56d8] lg:inline-flex"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b56d8]"
               aria-expanded={historyOpen}
               aria-label="Saved estimates and drafts"
             >
@@ -103,6 +103,8 @@ export function Header({
                 <span className={historyBadge}>{history.length}</span>
               )}
             </button>
+          </div>
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onEstimateClick}
