@@ -4,7 +4,7 @@ import { ShareButton } from "@/components/ui/ShareButton";
 import { footerColumns } from "@/lib/site";
 
 const linkClass =
-  "inline-flex min-h-[36px] items-center text-sm text-white/65 transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
+  "inline-flex min-h-[44px] items-center text-white/60 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
 
 export function Footer({
   surface = "white",
@@ -12,42 +12,70 @@ export function Footer({
   surface?: "white" | "page";
 }) {
   return (
-    <footer
-      className={`w-full ${surface === "page" ? "bg-[#17151c]" : "bg-[#17151c]"}`}
-    >
-      <div className="container-page pb-6 pt-12 sm:pt-14">
-        <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
-          <div className="col-span-2 max-w-sm lg:col-span-1">
-            <div className="mb-4 [&_img]:h-9 [&_img]:w-auto [&_img]:brightness-0 [&_img]:invert">
-              <Brand />
+    <footer className={`w-full ${surface === "page" ? "bg-[#f8f8fb]" : "bg-white"}`}>
+      <style>{`
+        @keyframes wave-move { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+        @keyframes drop-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+      `}</style>
+
+      <svg
+        viewBox="0 0 120 28"
+        className="anim-paused -mb-px block w-full"
+        data-pause-offscreen
+        aria-hidden="true"
+      >
+        <defs>
+          <path
+            id="wave"
+            d="M 0,10 C 30,10 30,15 60,15 90,15 90,10 120,10 150,10 150,15 180,15 210,15 210,10 240,10 v 28 h -240 z"
+          />
+        </defs>
+
+        <use href="#wave" x="0" y="-2" className="fill-black/35 animate-[wave-move_10s_linear_infinite] motion-reduce:animate-none" />
+        <use href="#wave" x="0" y="0" className="fill-black/60 animate-[wave-move_8s_linear_infinite_reverse] motion-reduce:animate-none" />
+        <g>
+          <circle cx="20" cy="2" r="1.8" className="fill-black animate-[drop-float_3s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <circle cx="25" cy="2.5" r="1.5" className="fill-black/60 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-1.3s] motion-reduce:animate-none" />
+          <circle cx="16" cy="2.8" r="1.2" className="fill-black/35 animate-[drop-float_3s_ease-in-out_infinite] [animation-delay:-2.6s] motion-reduce:animate-none" />
+          <use href="#wave" x="0" y="1" className="fill-black animate-[wave-move_6s_linear_infinite] motion-reduce:animate-none" />
+        </g>
+      </svg>
+
+      <div className="bg-black text-white">
+        <div className="mx-auto max-w-[1200px] px-5 pb-6 sm:px-7">
+          <div className="grid grid-cols-2 items-start gap-x-3 gap-y-6 sm:gap-x-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
+            <div className="col-span-2 max-w-sm lg:col-span-1">
+              <div className="mb-3 [&_img]:h-12 [&_img]:w-auto [&_img]:brightness-0 [&_img]:invert sm:[&_img]:h-14 lg:[&_img]:h-16">
+                <Brand />
+              </div>
+              <p className="mt-2 text-sm leading-5 text-white/60">
+                Get a clearer idea of what your project might cost.
+              </p>
+              <div className="mt-3 flex flex-col items-start gap-3">
+                <ShareButton />
+              </div>
             </div>
-            <p className="text-sm leading-6 text-white/65">
-              Get a clearer idea of what your project might cost.
-            </p>
-            <div className="mt-4 flex flex-col items-start">
-              <ShareButton />
-            </div>
+
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+                <h2 className="text-xs font-medium text-white sm:text-sm">{column.title}</h2>
+                <ul className="mt-3 space-y-2 break-words text-xs sm:text-sm">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h2 className="text-sm font-semibold text-white">{column.title}</h2>
-              <ul className="mt-3 space-y-1 break-words">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col gap-1.5 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 CostCalc. All rights reserved.</p>
-          <p>Estimates are approximate and not a final quotation.</p>
+          <div className="mt-6 flex flex-col gap-1 border-t border-white/15 pt-4 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 CostCalc. All rights reserved.</p>
+            <p>Estimates are approximate and not a final quotation.</p>
+          </div>
         </div>
       </div>
     </footer>

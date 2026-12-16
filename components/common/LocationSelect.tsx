@@ -34,7 +34,7 @@ export function LocationSelect({
     <span className={`relative block ${className}`}>
       <Icon
         name="globe"
-        className={`pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#6754e7] ${
+        className={`pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-[#6d58db] ${
           isChat ? "h-3.5 w-3.5" : "h-4 w-4"
         }`}
       />
@@ -44,8 +44,8 @@ export function LocationSelect({
         aria-label={ariaLabel}
         className={
           isChat
-            ? "w-full appearance-none rounded-lg border border-[#e3e0e8] bg-white py-1.5 pl-7 pr-7 text-xs font-medium text-[#3d3947] outline-none transition-colors hover:border-[#d0cbe0] focus:border-[#6754e7]"
-            : "field appearance-none py-2.5 pl-10 pr-9 font-semibold"
+            ? "w-full appearance-none rounded-lg border border-[#e8e5ed] bg-white py-1.5 pl-7 pr-7 text-xs font-medium text-[#403c47] outline-none transition hover:border-[#d7d2e6] focus:border-[#6754e7]"
+            : "h-11 w-full appearance-none rounded-xl border border-[#dedbe4] bg-white pl-10 pr-9 text-sm font-semibold text-[#403c47] outline-none transition focus:border-[#7661e8] focus:ring-4 focus:ring-[#7661e8]/10"
         }
       >
         {countries.map((country) => {
@@ -68,7 +68,7 @@ export function LocationSelect({
       </select>
       <Icon
         name="chevron-down"
-        className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7b7682] ${
+        className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#77727f] ${
           isChat ? "h-3.5 w-3.5" : "h-4 w-4"
         }`}
       />

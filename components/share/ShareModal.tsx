@@ -235,7 +235,7 @@ export function ShareModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-[110] flex items-end justify-center bg-[#17151c]/60 p-0 sm:items-center sm:p-6"
+      className="no-print fixed inset-0 z-[110] flex items-end justify-center bg-[#15131b]/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -246,17 +246,17 @@ export function ShareModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-modal-title"
-        className="w-full max-w-md overflow-hidden rounded-t-2xl border border-[#e6e4eb] bg-white shadow-xl outline-none sm:rounded-2xl"
+        className="w-full max-w-md overflow-hidden rounded-t-[24px] border border-white/60 bg-white shadow-2xl outline-none sm:rounded-[24px]"
       >
         <div className="flex items-start justify-between gap-4 px-5 pb-4 pt-5 sm:px-6">
           <div className="min-w-0">
             <h2
               id="share-modal-title"
-              className="text-lg font-bold tracking-[-0.03em] text-[#17151c]"
+              className="text-lg font-bold tracking-[-0.03em] text-[#1d1b25]"
             >
               Share this estimate
             </h2>
-            <p className="mt-1 truncate text-xs text-[#67626f]">
+            <p className="mt-1 truncate text-xs text-[#777381]">
               {estimate.projectTitle} · {total}
             </p>
           </div>
@@ -264,7 +264,7 @@ export function ShareModal({
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-[#dcd9e3] text-[#4d4857] transition-colors hover:bg-[#f5f3f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#e8e6ec] text-[#5f5c68] transition hover:bg-[#f5f4f7]"
           >
             <Icon name="close" />
           </button>
@@ -276,15 +276,15 @@ export function ShareModal({
               key={platform.id}
               type="button"
               onClick={platform.onClick}
-              className="group flex flex-col items-center gap-2 rounded-xl p-1 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+              className="group flex flex-col items-center gap-2 rounded-2xl p-1 outline-none focus-visible:ring-4 focus-visible:ring-[#6754e7]/20"
             >
               <span
-                className="grid h-12 w-12 place-items-center rounded-xl transition-opacity group-hover:opacity-85"
+                className="grid h-12 w-12 place-items-center rounded-2xl transition group-hover:scale-105 group-active:scale-95"
                 style={{ backgroundColor: platform.color }}
               >
                 {platform.icon}
               </span>
-              <span className="text-xs font-semibold text-[#4f4a57]">
+              <span className="text-[11px] font-semibold text-[#4f4a57]">
                 {platform.label}
               </span>
             </button>
@@ -294,7 +294,7 @@ export function ShareModal({
         <div className="mt-6 px-5 sm:px-6">
           <label
             htmlFor="share-link"
-            className="text-xs font-bold text-[#3d3947]"
+            className="text-xs font-bold text-[#46424f]"
           >
             Estimate link
           </label>
@@ -305,12 +305,12 @@ export function ShareModal({
               readOnly
               value={shareUrl}
               onFocus={(event) => event.currentTarget.select()}
-              className="field h-11 min-w-0 flex-1 truncate bg-[#faf9fc] text-xs text-[#5c5864]"
+              className="h-11 min-w-0 flex-1 truncate rounded-xl border border-[#dedbe5] bg-[#faf9fb] px-3 text-xs text-[#5c5864] outline-none focus:border-[#6f57e8] focus:ring-4 focus:ring-[#6f57e8]/10"
             />
             <button
               type="button"
               onClick={copyLink}
-              className="btn btn-primary h-11 shrink-0 px-4"
+              className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#6754e7] px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(103,84,231,0.22)] transition hover:bg-[#5946d3]"
             >
               {copied ? (
                 <Icon name="check" className="h-4 w-4" />
@@ -320,19 +320,19 @@ export function ShareModal({
               {copied ? "Copied" : "Copy link"}
             </button>
           </div>
-          <p className="mt-2 text-xs leading-5 text-[#67626f]">
+          <p className="mt-2 text-[11px] leading-5 text-[#8a8590]">
             Anyone with this link can see your project details and estimate.
           </p>
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-[#e6e4eb] bg-[#faf9fc] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mt-5 flex flex-col gap-2 border-t border-[#ebe9f0] bg-[#faf9fb] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <button
             type="button"
             onClick={() => {
               onClose();
               onDownloadPdf();
             }}
-            className="btn btn-secondary"
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#dcd8e2] bg-white px-4 py-2.5 text-sm font-semibold text-[#3e3a46] transition hover:bg-[#f6f5f7]"
           >
             <Icon name="download" className="h-4 w-4" />
             Download PDF
@@ -341,7 +341,7 @@ export function ShareModal({
             <button
               type="button"
               onClick={nativeShare}
-              className="btn btn-ghost"
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#5b4abe] transition hover:bg-[#f0edff]"
             >
               <Icon name="share" className="h-4 w-4" />
               More apps

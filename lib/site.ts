@@ -15,8 +15,8 @@ export const CONTACT_EMAIL = "shahzaibrazaq9831@gmail.com";
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
 export interface CalculatorLink {

@@ -39,13 +39,13 @@ export function ArticleLayout({
         meta={
           <>
             <span>By the CostCalc team</span>
-            <span aria-hidden="true" className="text-[#b8b3c0]">
+            <span aria-hidden="true" className="text-[#c2bdc9]">
               ·
             </span>
             <time dateTime={post.publishedAt}>
               Published {formatDate(post.publishedAt)}
             </time>
-            <span aria-hidden="true" className="text-[#b8b3c0]">
+            <span aria-hidden="true" className="text-[#c2bdc9]">
               ·
             </span>
             <span>{post.readTime}</span>
@@ -53,10 +53,10 @@ export function ArticleLayout({
         }
       />
 
-      <div className="container-page py-10 sm:py-12">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-8">
-          <article className="card p-5 sm:p-8">
-            <div className="relative aspect-[16/8] overflow-hidden rounded-xl bg-[#efedf3]">
+      <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-7 sm:py-14">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+          <article className="rounded-[24px] border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9">
+            <div className="relative aspect-[16/8] overflow-hidden rounded-2xl bg-[#efedf3]">
               <Image
                 src={post.image}
                 alt={post.imageAlt}
@@ -67,17 +67,20 @@ export function ArticleLayout({
               />
             </div>
 
-            <div className="content-prose mt-7">{children}</div>
+            <div className="content-prose mt-8">{children}</div>
 
-            <div className="mt-9 rounded-xl border border-[#e2dcf4] bg-[#f7f5ff] p-5">
+            <div className="mt-10 rounded-2xl border border-[#e2dcf4] bg-[#f7f5ff] p-5 sm:p-6">
               <p className="text-sm font-bold text-[#3a2f73]">
                 Want a number for your own project?
               </p>
-              <p className="mt-1.5 text-sm leading-6 text-[#5f5a68]">
+              <p className="mt-1.5 text-sm leading-6 text-[#625d6a]">
                 Describe what you are planning and CostCalc will build a
                 localized range, scope and timeline in a few minutes.
               </p>
-              <Link href="/#estimator" className="btn btn-primary mt-4">
+              <Link
+                href="/#estimator"
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+              >
                 Start a free estimate
               </Link>
             </div>
@@ -86,14 +89,14 @@ export function ArticleLayout({
               Last reviewed {formatDate(post.updatedAt)}. See our{" "}
               <Link
                 href="/editorial-policy"
-                className="font-semibold text-[#5743d6] underline underline-offset-2"
+                className="font-semibold text-[#5b48c9] underline underline-offset-2"
               >
                 Editorial Policy
               </Link>{" "}
               and{" "}
               <Link
                 href="/disclaimer"
-                className="font-semibold text-[#5743d6] underline underline-offset-2"
+                className="font-semibold text-[#5b48c9] underline underline-offset-2"
               >
                 Disclaimer
               </Link>
@@ -101,20 +104,23 @@ export function ArticleLayout({
             </p>
           </article>
 
-          <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
-            <nav aria-label="In this guide" className="card p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7b7682]">
+          <aside className="order-first flex flex-col gap-5 lg:order-none lg:sticky lg:top-24">
+            <nav
+              aria-label="In this guide"
+              className="rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
                 In this guide
               </p>
-              <ol className="mt-2.5 space-y-1 text-sm">
+              <ol className="mt-3 space-y-1.5 text-sm">
                 {toc.map((item, index) => (
                   <li key={item.id} className="flex gap-2">
-                    <span className="mt-0.5 w-4 shrink-0 text-xs font-semibold text-[#a09aa8]">
+                    <span className="mt-0.5 w-4 shrink-0 text-xs font-bold text-[#b0aab8]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <a
                       href={`#${item.id}`}
-                      className="rounded text-[#544f5d] transition-colors hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+                      className="rounded text-[#5b5563] transition-colors hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
                     >
                       {item.title}
                     </a>

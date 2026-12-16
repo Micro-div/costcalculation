@@ -91,26 +91,26 @@ export function QuoteModal({
   };
 
   return (
-    <div className="quote-print-shell fixed inset-0 z-[100] overflow-y-auto bg-[#17151c]/60 p-3 sm:p-6">
+    <div className="quote-print-shell fixed inset-0 z-[100] overflow-y-auto bg-[#15131b]/65 p-3 backdrop-blur-sm sm:p-6">
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="quote-document mx-auto my-3 max-w-5xl overflow-hidden rounded-2xl border border-[#e6e4eb] bg-white shadow-xl outline-none"
+        className="quote-document mx-auto my-3 max-w-5xl overflow-hidden rounded-[24px] border border-white/60 bg-white shadow-2xl outline-none"
         role="dialog"
         aria-modal="true"
         aria-label="Editable project quotation"
       >
-        <div className="no-print flex items-center justify-between border-b border-[#e6e4eb] px-5 py-4 sm:px-7">
+        <div className="no-print flex items-center justify-between border-b border-[#ebe9f0] px-5 py-4 sm:px-7">
           <div>
-            <p className="font-semibold text-[#17151c]">Quotation editor</p>
-            <p className="mt-0.5 text-xs text-[#67626f]">
+            <p className="font-semibold text-[#1d1b25]">Quotation editor</p>
+            <p className="mt-0.5 text-xs text-[#777381]">
               Edit any line item before downloading.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-[#dcd9e3] text-[#4d4857] transition-colors hover:bg-[#f5f3f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#e8e6ec] text-[#5f5c68] transition hover:bg-[#f5f4f7]"
             aria-label="Close quotation editor"
           >
             <Icon name="close" />
@@ -118,65 +118,59 @@ export function QuoteModal({
         </div>
 
         <div className="p-5 sm:p-9">
-          <div className="flex flex-col gap-7 border-b border-[#e6e4eb] pb-7 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-7 border-b border-[#eae8ee] pb-7 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[#17151c]">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#17151c] text-white">
+              <div className="flex items-center gap-2 text-[#18161f]">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#18161f] text-white">
                   <Icon name="layers" className="h-4 w-4" />
                 </span>
                 <span className="text-lg font-bold tracking-[-0.03em]">
                   {businessName || "CostCalc quote"}
                 </span>
               </div>
-              <h2 className="mt-5 max-w-xl text-2xl font-bold tracking-[-0.04em] text-[#17151c] sm:text-3xl">
+              <h2 className="mt-5 max-w-xl text-2xl font-bold tracking-[-0.04em] text-[#1c1a23] sm:text-3xl">
                 {estimate.projectTitle}
               </h2>
-              <p className="mt-2 text-sm text-[#67626f]">
+              <p className="mt-2 text-sm text-[#777481]">
                 Prepared for {customerName || "your client"}
               </p>
             </div>
-            <div className="rounded-xl bg-[#f7f6fa] px-5 py-4 text-sm sm:min-w-48">
-              <p className="font-semibold text-[#1c1a22]">
+            <div className="rounded-2xl bg-[#f5f3fb] px-5 py-4 text-sm sm:min-w-48">
+              <p className="font-semibold text-[#26232e]">
                 Quotation {quoteMeta.number}
               </p>
-              <p className="mt-1 text-[#67626f]">
+              <p className="mt-1 text-[#777481]">
                 Issued {quoteMeta.issued} · Valid for 30 days
               </p>
-              <span
-                className={`badge mt-3 uppercase tracking-[0.1em] ${
-                  isEditingDraft
-                    ? "bg-[#fef3e2] text-[#9a6510]"
-                    : "bg-[#e8f6ef] text-[#187a55]"
-                }`}
-              >
+              <span className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${isEditingDraft ? "bg-[#fff4e0] text-[#9a681c]" : "bg-[#e5f6ed] text-[#188052]"}`}>
                 {isEditingDraft ? "Draft" : "Estimate"}
               </span>
             </div>
           </div>
 
           <div className="grid gap-4 py-6 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-[#3d3947]">
+            <label className="block text-sm font-medium text-[#46424f]">
               From
               <input
                 value={businessName}
                 onChange={(event) => setBusinessName(event.target.value)}
-                className="field mt-2 font-semibold"
+                className="mt-2 w-full rounded-xl border border-[#dedbe5] bg-white px-4 py-3 font-semibold text-[#24212c] outline-none transition focus:border-[#6f57e8] focus:ring-4 focus:ring-[#6f57e8]/10"
               />
             </label>
-            <label className="block text-sm font-medium text-[#3d3947]">
+            <label className="block text-sm font-medium text-[#46424f]">
               Prepared for
               <input
                 value={customerName}
                 onChange={(event) => setCustomerName(event.target.value)}
                 placeholder="Client or company name"
-                className="field mt-2 font-semibold"
+                className="mt-2 w-full rounded-xl border border-[#dedbe5] bg-white px-4 py-3 font-semibold text-[#24212c] outline-none transition focus:border-[#6f57e8] focus:ring-4 focus:ring-[#6f57e8]/10"
               />
             </label>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[#e6e4eb]">
+          <div className="overflow-x-auto rounded-2xl border border-[#e6e3eb]">
             <table className="w-full min-w-[650px] border-collapse text-left text-sm">
-              <thead className="bg-[#f8f7fa] text-xs uppercase tracking-[0.1em] text-[#67626f]">
+              <thead className="bg-[#f7f6f9] text-[11px] uppercase tracking-[0.12em] text-[#6f6b78]">
                 <tr>
                   <th className="px-4 py-3.5 font-bold">Description</th>
                   <th className="w-28 px-3 py-3.5 font-bold">Qty</th>
@@ -186,14 +180,14 @@ export function QuoteModal({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eceaeff0]">
+              <tbody className="divide-y divide-[#ebe9ef]">
                 {items.map((item, index) => (
                   <tr key={`${item.name}-${index}`}>
                     <td className="px-4 py-4">
-                      <p className="font-semibold text-[#1c1a22]">
+                      <p className="font-semibold text-[#292631]">
                         {item.name}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#7b7682]">
+                      <p className="mt-0.5 text-xs text-[#817d89]">
                         {item.detail}
                       </p>
                     </td>
@@ -205,7 +199,7 @@ export function QuoteModal({
                         onChange={(event) =>
                           updateItem(index, "quantity", event.target.value)
                         }
-                        className="field px-2.5 py-2 text-right font-medium"
+                        className="w-full rounded-lg border border-[#dedbe5] bg-white px-2.5 py-2 text-right text-sm font-medium text-[#34313c] outline-none focus:border-[#6f57e8]"
                         aria-label={`${item.name} quantity`}
                       />
                     </td>
@@ -217,11 +211,11 @@ export function QuoteModal({
                         onChange={(event) =>
                           updateItem(index, "rate", event.target.value)
                         }
-                        className="field px-2.5 py-2 text-right font-medium"
+                        className="w-full rounded-lg border border-[#dedbe5] bg-white px-2.5 py-2 text-right text-sm font-medium text-[#34313c] outline-none focus:border-[#6f57e8]"
                         aria-label={`${item.name} rate`}
                       />
                     </td>
-                    <td className="px-4 py-4 text-right font-bold text-[#1c1a22]">
+                    <td className="px-4 py-4 text-right font-bold text-[#292631]">
                       {formatCurrency(
                         item.quantity * item.rate,
                         estimate.location,
@@ -234,41 +228,41 @@ export function QuoteModal({
           </div>
 
           <div className="mt-6 ml-auto max-w-sm">
-            <div className="flex items-center justify-between border-b border-[#eceaeff0] py-3 text-sm text-[#67626f]">
+            <div className="flex items-center justify-between border-b border-[#ebe9ef] py-3 text-sm text-[#66626e]">
               <span>Subtotal</span>
-              <span className="font-semibold text-[#2e2a36]">
+              <span className="font-semibold text-[#302d37]">
                 {formatCurrency(subtotal, estimate.location)}
               </span>
             </div>
-            <div className="flex items-center justify-between border-b border-[#eceaeff0] py-3 text-sm text-[#67626f]">
+            <div className="flex items-center justify-between border-b border-[#ebe9ef] py-3 text-sm text-[#66626e]">
               <span>Contingency ({Math.round(CONTINGENCY_RATE * 100)}%)</span>
-              <span className="font-semibold text-[#2e2a36]">
+              <span className="font-semibold text-[#302d37]">
                 {formatCurrency(contingency, estimate.location)}
               </span>
             </div>
-            <div className="flex items-center justify-between border-b border-[#eceaeff0] py-3 text-sm text-[#67626f]">
+            <div className="flex items-center justify-between border-b border-[#ebe9ef] py-3 text-sm text-[#66626e]">
               <span>Taxes & fees</span>
-              <span className="font-semibold text-[#2e2a36]">
+              <span className="font-semibold text-[#302d37]">
                 {formatCurrency(taxes, estimate.location)}
               </span>
             </div>
             <div className="flex items-center justify-between py-5">
-              <span className="font-bold text-[#17151c]">Total</span>
-              <span className="text-2xl font-bold tracking-[-0.04em] text-[#17151c]">
+              <span className="font-bold text-[#24212b]">Total</span>
+              <span className="text-2xl font-bold tracking-[-0.04em] text-[#272331]">
                 {formatCurrency(total, estimate.location)}
               </span>
             </div>
           </div>
 
-          <div className="mt-8 rounded-xl bg-[#f8f7fa] p-5 text-xs leading-5 text-[#67626f]">
+          <div className="mt-8 rounded-2xl bg-[#f7f6f9] p-5 text-xs leading-5 text-[#77727f]">
             This quotation is valid for 30 days. Final pricing may change after
             a detailed review or professional inspection. A 50% deposit may be
             required to begin work.
           </div>
         </div>
 
-        <div className="no-print flex flex-col-reverse gap-3 border-t border-[#e6e4eb] bg-[#faf9fc] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <p className="text-xs text-[#67626f]">
+        <div className="no-print flex flex-col-reverse gap-3 border-t border-[#ebe9f0] bg-[#faf9fb] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <p className="text-xs text-[#77727f]">
             You can edit quantities and rates before downloading.
           </p>
           <div className="flex gap-3">
@@ -278,14 +272,14 @@ export function QuoteModal({
                 onSaveDraft(businessName, customerName);
                 onClose();
               }}
-              className="btn btn-secondary flex-1 sm:flex-none"
+              className="flex-1 rounded-xl border border-[#dcd8e2] bg-white px-4 py-3 text-sm font-semibold text-[#3e3a46] transition hover:bg-[#f6f5f7] sm:flex-none sm:min-h-[44px]"
             >
               {isEditingDraft ? "Save estimate" : "Save draft"}
             </button>
             <button
               type="button"
               onClick={printQuote}
-              className="btn btn-primary flex-1 sm:flex-none"
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#6754e7] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_22px_rgba(103,84,231,0.22)] transition hover:bg-[#5946d3] sm:flex-none"
             >
               <Icon name="download" className="h-4 w-4" />
               Download PDF

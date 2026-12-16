@@ -75,16 +75,19 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Contact Us" }]}
       />
 
-      <div className="container-page py-10 sm:py-12">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
-          <section aria-labelledby="contact-form-heading" className="card p-5 sm:p-7">
+      <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-7 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+          <section
+            aria-labelledby="contact-form-heading"
+            className="rounded-[24px] border border-[#e7e4eb] bg-white p-6 shadow-[0_7px_25px_rgba(34,29,49,0.035)] sm:p-9"
+          >
             <h2
               id="contact-form-heading"
-              className="text-2xl font-bold tracking-[-0.03em] text-[#1c1a22]"
+              className="text-2xl font-bold tracking-[-0.04em] text-[#201d27]"
             >
               Send a message
             </h2>
-            <p className="section-lead mt-2">
+            <p className="mt-2 text-sm leading-6 text-[#6b6573]">
               Fill in the fields below and your email app will open with a
               ready-to-send draft. Nothing is submitted to this website.
             </p>
@@ -93,19 +96,19 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <aside className="flex flex-col gap-4">
-            <div className="card p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7b7682]">
+          <aside className="flex flex-col gap-5">
+            <div className="rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
                 Direct email
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=CostCalc%20enquiry`}
-                className="mt-2 inline-flex items-center gap-2 break-all text-sm font-semibold text-[#5743d6] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+                className="mt-2 inline-flex items-center gap-2 break-all text-sm font-bold text-[#5b48c9] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
               >
                 <Icon name="file-text" className="h-4 w-4 shrink-0" />
                 {CONTACT_EMAIL}
               </a>
-              <p className="mt-3 text-sm leading-6 text-[#67626f]">
+              <p className="mt-3 text-sm leading-6 text-[#77727e]">
                 We read every message. Replies can take a few days, especially
                 for detailed estimate questions.
               </p>
@@ -115,11 +118,11 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="card p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7b7682]">
+            <div className="rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
                 Helpful details to include
               </p>
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#5f5a68]">
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-[#625d6a]">
                 {[
                   "The page address where the problem happened.",
                   "What you expected and what you saw instead.",
@@ -129,7 +132,7 @@ export default function ContactPage() {
                   <li key={item} className="flex gap-2">
                     <Icon
                       name="check"
-                      className="mt-1 h-3.5 w-3.5 shrink-0 text-[#187a55]"
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-[#258764]"
                     />
                     {item}
                   </li>
@@ -141,7 +144,7 @@ export default function ContactPage() {
               <p className="text-sm font-bold text-[#3a2f73]">
                 Read the policies first
               </p>
-              <p className="mt-1.5 text-sm leading-6 text-[#5f5a68]">
+              <p className="mt-1.5 text-sm leading-6 text-[#625d6a]">
                 Many questions about data, estimates and content are answered
                 there.
               </p>
@@ -155,7 +158,7 @@ export default function ContactPage() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="font-semibold text-[#5743d6] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+                      className="font-semibold text-[#5b48c9] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
                     >
                       {link.label}
                     </Link>
@@ -166,21 +169,27 @@ export default function ContactPage() {
           </aside>
         </div>
 
-        <section aria-labelledby="contact-faq" className="mt-12">
-          <h2 id="contact-faq" className="section-title">
+        <section aria-labelledby="contact-faq" className="mt-12 sm:mt-16">
+          <h2
+            id="contact-faq"
+            className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
+          >
             Common questions
           </h2>
           <div className="mt-6 grid gap-3 lg:grid-cols-2">
             {faqs.map((faq) => (
-              <details key={faq.question} className="card group p-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-bold text-[#1c1a22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]">
+              <details
+                key={faq.question}
+                className="group rounded-2xl border border-[#e7e4eb] bg-white p-5 shadow-[0_7px_25px_rgba(34,29,49,0.035)]"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-bold text-[#302c37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]">
                   {faq.question}
                   <Icon
                     name="chevron-down"
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9b95a8] transition-transform group-open:rotate-180"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9b93ad] transition-transform group-open:rotate-180"
                   />
                 </summary>
-                <p className="mt-3 text-sm leading-6 text-[#67626f]">
+                <p className="mt-3 text-sm leading-6 text-[#6b6573]">
                   {faq.answer}
                 </p>
               </details>

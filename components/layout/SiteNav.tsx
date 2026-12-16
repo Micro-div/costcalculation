@@ -7,9 +7,9 @@ import { Icon } from "@/components/common/Icon";
 import { calculatorLinks, mainNav } from "@/lib/site";
 
 const desktopLink =
-  "whitespace-nowrap rounded-md px-1 py-2 text-sm font-medium text-[#4d4857] transition-colors hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6754e7]";
+  "whitespace-nowrap rounded-md text-sm font-medium text-[#4c4854] transition-colors hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b56d8]";
 const mobileLink =
-  "flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#3d3947] transition-colors hover:bg-[#f4f2f8] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]";
+  "flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-[#4c4854] transition-colors hover:bg-[#f5f3f8] hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -68,9 +68,9 @@ function DesktopCalculators() {
       {open && (
         <div
           id="calculators-menu"
-          className="absolute left-1/2 top-full z-50 mt-2 w-[320px] -translate-x-1/2 rounded-xl border border-[#e6e4eb] bg-white p-2 shadow-[0_12px_32px_rgba(24,21,32,0.12)]"
+          className="absolute left-1/2 top-full z-50 mt-3 w-[340px] -translate-x-1/2 rounded-2xl border border-[#e7e4eb] bg-white p-2 shadow-[0_18px_50px_rgba(33,29,44,0.16)]"
         >
-          <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#7b7682]">
+          <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b8594]">
             Choose a calculator
           </p>
           <ul>
@@ -79,12 +79,12 @@ function DesktopCalculators() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-[#f5f3fa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6754e7]"
+                  className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#f6f4fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6b56d8]"
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f1eeff] text-[#6754e7]">
+                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#efecff] text-[#6651d3]">
                     <Icon name={item.icon} className="h-4 w-4" />
                   </span>
-                  <span className="text-sm font-semibold leading-5 text-[#322e3b]">
+                  <span className="text-sm font-semibold leading-5 text-[#37323f]">
                     {item.label}
                   </span>
                 </Link>
@@ -95,7 +95,7 @@ function DesktopCalculators() {
             <Link
               href="/all-calculators"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-[#6754e7] transition-colors hover:bg-[#f5f3fa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6754e7]"
+              className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold text-[#6651d3] transition-colors hover:bg-[#f6f4fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6b56d8]"
             >
               All calculators
               <Icon name="arrow-right" className="h-4 w-4" />
@@ -113,26 +113,29 @@ export function DesktopNav() {
 
   return (
     <div className="hidden items-center gap-7 lg:flex">
-      <Link
-        href="/"
-        aria-current={isActive(pathname, "/") ? "page" : undefined}
-        className={`${desktopLink} ${isActive(pathname, "/") ? "text-[#6754e7]" : ""}`}
-      >
-        Home
-      </Link>
-      <DesktopCalculators />
-      {mainNav
-        .filter((item) => item.label !== "Home")
-        .map((item) => (
+      {mainNav.map((item) =>
+        item.label === "Home" ? (
+          <span key={item.href} className="flex items-center gap-7">
+            <Link
+              href={item.href}
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              className={`${desktopLink} ${isActive(pathname, item.href) ? "text-[#6651d3]" : ""}`}
+            >
+              {item.label}
+            </Link>
+            <DesktopCalculators />
+          </span>
+        ) : (
           <Link
             key={item.href}
             href={item.href}
             aria-current={isActive(pathname, item.href) ? "page" : undefined}
-            className={`${desktopLink} ${isActive(pathname, item.href) ? "text-[#6754e7]" : ""}`}
+            className={`${desktopLink} ${isActive(pathname, item.href) ? "text-[#6651d3]" : ""}`}
           >
             {item.label}
           </Link>
-        ))}
+        ),
+      )}
     </div>
   );
 }
@@ -174,7 +177,7 @@ export function MobileNavLinks({
       {calculatorsOpen && (
         <div
           id="mobile-calculators-menu"
-          className="ml-3 border-l border-[#e6e4eb] pl-3"
+          className="ml-3 border-l border-[#e7e4eb] pl-3"
         >
           <ul className="flex flex-col gap-0.5 py-1">
             {calculatorLinks.map((item) => (
@@ -182,7 +185,7 @@ export function MobileNavLinks({
                 <Link
                   href={item.href}
                   onClick={onNavigate}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#5c5764] transition-colors hover:bg-[#f5f3fa] hover:text-[#6754e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+                  className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium text-[#5c5764] transition-colors hover:bg-[#f5f3f8] hover:text-[#ea580c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
                 >
                   {item.label}
                 </Link>
@@ -192,7 +195,7 @@ export function MobileNavLinks({
               <Link
                 href="/all-calculators"
                 onClick={onNavigate}
-                className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold text-[#6754e7] transition-colors hover:bg-[#f5f3fa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6754e7]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-bold text-[#6651d3] transition-colors hover:bg-[#f5f3f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
               >
                 All calculators
               </Link>
