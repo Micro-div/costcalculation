@@ -25,8 +25,14 @@ export const metadata: Metadata = pageMetadata({
 const toc = [
   { id: "average-cost", title: "Average ecommerce website cost in the UK" },
   { id: "cost-drivers", title: "What determines the cost of an online shop?" },
-  { id: "shopify-cost", title: "Shopify website cost in the UK" },
-  { id: "woocommerce-cost", title: "WooCommerce website cost in the UK" },
+  {
+    id: "shopify-cost",
+    title: "How much does a Shopify ecommerce website cost in the UK?",
+  },
+  {
+    id: "woocommerce-cost",
+    title: "How much does a WooCommerce ecommerce website cost in the UK?",
+  },
   {
     id: "compare-platforms",
     title: "Shopify vs WooCommerce: which platform suits your business?",
@@ -36,7 +42,10 @@ const toc = [
     title: "Example cost of building a small UK ecommerce website",
   },
   { id: "running-costs", title: "Monthly running costs" },
-  { id: "reduce-costs", title: "How to reduce development costs" },
+  {
+    id: "reduce-costs",
+    title: "How to reduce ecommerce website cost in the UK",
+  },
   { id: "calculator", title: "Calculate your ecommerce website cost" },
   { id: "conclusion", title: "Conclusion" },
   { id: "faqs", title: "Frequently asked questions" },
@@ -114,9 +123,9 @@ export default function EcommerceWebsiteCostUk() {
           maintenance all influence the final budget.
         </p>
         <p>
-          Understanding ecommerce website costs in the UK can help you plan
-          your launch without spending money on features your business does not
-          yet need.
+          Understanding typical ecommerce website cost in the UK can help you
+          plan your launch without spending money on features your business
+          does not yet need.
         </p>
 
         <h2 id="average-cost">
@@ -172,16 +181,16 @@ export default function EcommerceWebsiteCostUk() {
           </table>
         </div>
         <p>
-          These are planning estimates, not guaranteed quotations. Platform
-          subscriptions, transaction charges, maintenance and applicable VAT
-          may be additional expenses.
+          These are planning estimates, not guaranteed quotations, as
+          ecommerce website cost in the UK also depends on platform
+          subscriptions, transaction charges, maintenance and applicable VAT.
         </p>
 
         <figure className="my-8">
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#efedf3]">
             <Image
               src="/img2.png"
-              alt="Ecommerce business budget planning"
+              alt="A laptop showing a budget spreadsheet beside a calculator, UK banknotes and a notebook listing income, expenses and profit"
               fill
               loading="lazy"
               sizes="(min-width: 1024px) 750px, 100vw"
@@ -200,6 +209,10 @@ export default function EcommerceWebsiteCostUk() {
           Every online business has different requirements. A small jewellery
           brand selling twenty handmade products will need a different solution
           from a retailer managing thousands of items.
+        </p>
+        <p>
+          In practice, ecommerce website cost rises when a store needs a larger
+          catalogue, bespoke integrations or more complex customer features.
         </p>
 
         <h3>1. Website Design and Customer Experience</h3>
@@ -221,7 +234,7 @@ export default function EcommerceWebsiteCostUk() {
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#efedf3]">
             <Image
               src="/img3.png"
-              alt="Ecommerce responsive website design"
+              alt="A clothing ecommerce website displayed on a laptop and smartphone surrounded by folded clothes, shoes and accessories"
               fill
               loading="lazy"
               sizes="(min-width: 1024px) 750px, 100vw"
@@ -277,7 +290,9 @@ export default function EcommerceWebsiteCostUk() {
           systems.
         </p>
 
-        <h2 id="shopify-cost">Shopify Website Cost in the UK</h2>
+        <h2 id="shopify-cost">
+          How Much Does a Shopify Ecommerce Website Cost in the UK?
+        </h2>
         <p>
           Shopify is a hosted ecommerce platform that allows businesses to
           launch online stores without managing their own server
@@ -314,7 +329,9 @@ export default function EcommerceWebsiteCostUk() {
           plan.
         </p>
 
-        <h2 id="woocommerce-cost">WooCommerce Website Cost in the UK</h2>
+        <h2 id="woocommerce-cost">
+          How Much Does a WooCommerce Ecommerce Website Cost in the UK?
+        </h2>
         <p>
           WooCommerce is an open-source ecommerce platform built for WordPress.
           Its core software is{" "}
@@ -496,9 +513,12 @@ export default function EcommerceWebsiteCostUk() {
         </p>
 
         <h2 id="reduce-costs">
-          How to Reduce Ecommerce Website Development Costs
+          How to Reduce Ecommerce Website Cost in the UK
         </h2>
-        <p>Start with the features your customers genuinely need.</p>
+        <p>
+          Keeping ecommerce website cost within budget starts with the features
+          your customers genuinely need.
+        </p>
         <p>
           You can launch with a straightforward product catalogue, reliable
           checkout, clear delivery information and an accessible contact page.
@@ -557,7 +577,7 @@ export default function EcommerceWebsiteCostUk() {
 
         <h2 id="conclusion">Conclusion</h2>
         <p>
-          Ecommerce website costs in the UK vary depending on the platform,
+          Ecommerce website cost in the UK varies depending on the platform,
           design, product catalogue and required functionality.
         </p>
         <p>

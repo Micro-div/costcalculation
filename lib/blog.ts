@@ -64,7 +64,8 @@ export const blogPosts: BlogPost[] = [
     updatedAt: "2026-12-16",
     readTime: "10 min read",
     image: "/img1.png",
-    imageAlt: "Ecommerce online shopping website",
+    imageAlt:
+      "An online store open on a laptop surrounded by parcel boxes and a smartphone",
   },
 ];
 
