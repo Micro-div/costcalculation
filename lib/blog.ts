@@ -53,6 +53,19 @@ export const blogPosts: BlogPost[] = [
     image: "/cost.png",
     imageAlt: "A cost estimate dashboard with charts and line items",
   },
+  {
+    slug: "ecommerce-website-cost-uk",
+    title: "How Much Does an Ecommerce Website Cost in the UK?",
+    seoTitle: "Ecommerce Website Cost UK: Complete Pricing Guide",
+    description:
+      "Discover ecommerce website costs in the UK, compare Shopify and WooCommerce, explore running expenses and calculate your online store development budget.",
+    category: "Ecommerce",
+    publishedAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    readTime: "10 min read",
+    image: "/img1.png",
+    imageAlt: "Ecommerce online shopping website",
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
