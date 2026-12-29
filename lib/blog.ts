@@ -12,7 +12,21 @@ export interface BlogPost {
   featured?: boolean;
 }
 
-export const blogPosts: BlogPost[] = [
+const posts: BlogPost[] = [
+  {
+    slug: "website-maintenance-cost-uk",
+    title: "Website Maintenance Cost UK: A Complete Pricing Guide for 2027",
+    seoTitle: "Website Maintenance Cost UK: 2027 Pricing Guide",
+    description:
+      "See how much website maintenance costs in the UK in 2027: monthly and annual prices, what is included, platform costs, hidden fees and budget examples.",
+    category: "Website maintenance",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readTime: "14 min read",
+    image: "/b3img1.png",
+    imageAlt:
+      "A laptop showing website maintenance beside a UK flag mug and a checklist of hosting, updates, security, backups and support, with a £25 to £500+ monthly cost note",
+  },
   {
     slug: "5-page-website-cost-uk",
     title: "How Much Does a 5-Page Website Cost in the UK? (2027 Guide)",
@@ -43,6 +57,12 @@ export const blogPosts: BlogPost[] = [
       "An online store open on a laptop surrounded by parcel boxes and a smartphone",
   },
 ];
+
+// Always show the newest published guide first on the blog and every other
+// place that reads from this list.
+export const blogPosts: BlogPost[] = [...posts].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt),
+);
 
 export function getPost(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
