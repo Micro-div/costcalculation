@@ -24,8 +24,6 @@ function formatDate(value: string) {
 }
 
 export default function BlogPage() {
-  const [featured, ...rest] = blogPosts;
-
   return (
     <>
       <JsonLd
@@ -63,90 +61,47 @@ export default function BlogPage() {
       />
 
       <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-7 sm:py-16">
-        {featured ? (
-          <section aria-labelledby="featured-heading">
-            <h2
-              id="featured-heading"
-              className="text-xs font-bold uppercase tracking-[0.16em] text-[#6b56d8]"
-            >
-              Latest guide
-            </h2>
-            <article className="mt-4 overflow-hidden rounded-[24px] border border-[#e7e4eb] bg-white shadow-[0_7px_25px_rgba(34,29,49,0.035)]">
-              <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="relative min-h-[220px] bg-[#efedf3] lg:min-h-[360px]">
-                  <Image
-                    src={featured.image}
-                    alt={featured.imageAlt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 620px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em]">
-                    <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[#6551d3]">
-                      {featured.category}
-                    </span>
-                    <span className="text-[#9b93ad]">{featured.readTime}</span>
-                  </div>
-                  <h3 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.04em] text-[#201d27] sm:text-3xl">
-                    <Link
-                      href={`/blog/${featured.slug}`}
-                      className="rounded transition-colors hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-                    >
-                      {featured.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-[#6b6573] sm:text-base sm:leading-7">
-                    {featured.description}
-                  </p>
-                  <p className="mt-4 text-xs font-medium text-[#8b8594]">
-                    Published {formatDate(featured.publishedAt)}
-                  </p>
-                  <Link
-                    href={`/blog/${featured.slug}`}
-                    className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-xl bg-[#211e29] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#35313e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
-                  >
-                    Read the guide
-                    <Icon name="arrow-right" className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          </section>
-        ) : null}
-
-        <section aria-labelledby="all-posts-heading" className="mt-14">
+        <section aria-labelledby="all-posts-heading">
           <h2
             id="all-posts-heading"
             className="text-2xl font-bold tracking-[-0.04em] text-[#201d27] sm:text-3xl"
           >
-            All guides
+            Latest guides
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {rest.map((post) => (
+          <p className="mt-2 text-sm leading-6 text-[#6b6573]">
+            Practical cost guides, newest first. Every article shows its
+            category, reading time and publication date.
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {blogPosts.map((post) => (
               <article
                 key={post.slug}
-                className="flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e7e4eb] bg-white shadow-[0_7px_25px_rgba(34,29,49,0.035)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e7e4eb] bg-white shadow-[0_7px_25px_rgba(34,29,49,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#cec7ec] hover:shadow-[0_14px_35px_rgba(34,29,49,0.09)]"
               >
-                <div className="relative aspect-[16/8] bg-[#efedf3]">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  aria-label={`Read ${post.title}`}
+                  className="relative block aspect-[16/10] overflow-hidden bg-[#efedf3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6b56d8]"
+                >
                   <Image
                     src={post.image}
                     alt={post.imageAlt}
                     fill
-                    sizes="(min-width: 768px) 560px, 100vw"
-                    className="object-cover"
+                    sizes="(min-width: 1024px) 380px, (min-width: 768px) 360px, 100vw"
+                    className="object-cover transition duration-300 group-hover:scale-[1.03]"
                   />
-                </div>
+                </Link>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em]">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]">
                     <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[#6551d3]">
                       {post.category}
                     </span>
-                    <span className="text-[#9b93ad]">{post.readTime}</span>
+                    <span className="inline-flex items-center gap-1 text-[#9b93ad]">
+                      <Icon name="clock" className="h-3.5 w-3.5" />
+                      {post.readTime}
+                    </span>
                   </div>
-                  <h3 className="mt-3 text-lg font-bold leading-7 tracking-[-0.03em] text-[#302c37]">
+                  <h3 className="mt-3 text-xl font-bold leading-snug tracking-[-0.03em] text-[#302c37]">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="rounded transition-colors hover:text-[#5b48c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
@@ -157,9 +112,34 @@ export default function BlogPage() {
                   <p className="mt-2 flex-1 text-sm leading-6 text-[#77727e]">
                     {post.description}
                   </p>
-                  <p className="mt-3 text-xs font-medium text-[#8b8594]">
-                    Published {formatDate(post.publishedAt)}
-                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#f0edf3] pt-4 text-xs font-medium text-[#8b8594]">
+                    <span>
+                      Published{" "}
+                      <time dateTime={post.publishedAt}>
+                        {formatDate(post.publishedAt)}
+                      </time>
+                    </span>
+                    {post.updatedAt !== post.publishedAt ? (
+                      <>
+                        <span aria-hidden="true" className="text-[#c2bdc9]">
+                          ·
+                        </span>
+                        <span>
+                          Updated{" "}
+                          <time dateTime={post.updatedAt}>
+                            {formatDate(post.updatedAt)}
+                          </time>
+                        </span>
+                      </>
+                    ) : null}
+                  </div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#5b48c9] transition-colors hover:text-[#4636a6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
+                  >
+                    Read article
+                    <Icon name="arrow-right" className="h-4 w-4" />
+                  </Link>
                 </div>
               </article>
             ))}

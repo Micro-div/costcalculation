@@ -45,6 +45,16 @@ export function ArticleLayout({
             <time dateTime={post.publishedAt}>
               Published {formatDate(post.publishedAt)}
             </time>
+            {post.updatedAt !== post.publishedAt ? (
+              <>
+                <span aria-hidden="true" className="text-[#c2bdc9]">
+                  ·
+                </span>
+                <time dateTime={post.updatedAt}>
+                  Updated {formatDate(post.updatedAt)}
+                </time>
+              </>
+            ) : null}
             <span aria-hidden="true" className="text-[#c2bdc9]">
               ·
             </span>
