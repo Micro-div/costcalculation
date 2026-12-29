@@ -221,7 +221,7 @@ export default function AllCalculatorsPage() {
                 in the app, then adjusted for size, quality and location.
               </p>
               <Link
-                href="/blog/how-costcalc-uses-ai"
+                href="/about#how-it-works"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#5b48c9] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b56d8]"
               >
                 Read how the AI works

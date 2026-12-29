@@ -25,6 +25,21 @@ const nextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      {
+        source: "/blog/mobile-app-cost-factors",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-costcalc-uses-ai",
+        destination: "/blog",
+        permanent: true,
+      },
+    ];
+  },
+
   // Specify the path if your app is not deployed at the root of your domain.
   // basePath: '/',
 

@@ -28,32 +28,6 @@ export const blogPosts: BlogPost[] = [
     featured: true,
   },
   {
-    slug: "mobile-app-cost-factors",
-    title: "What Actually Drives Mobile App Development Costs",
-    seoTitle: "Mobile App Development Cost: The Factors That Matter",
-    description:
-      "Platforms, accounts, payments, backend work and maintenance all move a mobile app budget. Here is how to separate real cost drivers from noise.",
-    category: "Mobile apps",
-    publishedAt: "2026-11-26",
-    updatedAt: "2026-12-12",
-    readTime: "7 min read",
-    image: "/uiux.png",
-    imageAlt: "A designer reviewing a mobile app interface on a tablet",
-  },
-  {
-    slug: "how-costcalc-uses-ai",
-    title: "How CostCalc Uses AI Without Letting It Invent Prices",
-    seoTitle: "How Our AI Project Cost Estimator Works",
-    description:
-      "A transparent look at the AI-assisted estimating process: what the model reads, what the pricing engine calculates, and where human review still matters.",
-    category: "How CostCalc works",
-    publishedAt: "2026-12-08",
-    updatedAt: "2026-12-15",
-    readTime: "6 min read",
-    image: "/cost.png",
-    imageAlt: "A cost estimate dashboard with charts and line items",
-  },
-  {
     slug: "ecommerce-website-cost-uk",
     title: "How Much Does an Ecommerce Website Cost in the UK?",
     seoTitle: "Ecommerce Website Cost UK: Complete Pricing Guide",

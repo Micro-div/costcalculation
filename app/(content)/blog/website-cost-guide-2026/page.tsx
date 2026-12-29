@@ -67,9 +67,9 @@ export default function WebsiteCostGuide() {
             description: "Get a localized range for your own brief.",
           },
           {
-            label: "What drives mobile app costs",
-            href: "/blog/mobile-app-cost-factors",
-            description: "The same budget principles, applied to apps.",
+            label: "Ecommerce website cost in the UK",
+            href: "/blog/ecommerce-website-cost-uk",
+            description: "The same budget principles, applied to online stores.",
           },
           {
             label: "All calculators",

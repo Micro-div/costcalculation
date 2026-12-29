@@ -97,8 +97,8 @@ export default function EcommerceWebsiteCostUk() {
             description: "Budget advice for websites beyond ecommerce.",
           },
           {
-            label: "How CostCalc uses AI",
-            href: "/blog/how-costcalc-uses-ai",
+            label: "How CostCalc works",
+            href: "/about#how-it-works",
             description: "How estimates stay grounded in fixed pricing tables.",
           },
           {
@@ -570,10 +570,7 @@ export default function EcommerceWebsiteCostUk() {
           The calculator provides an approximate planning range rather than a
           confirmed development price. The AI reads your description while the
           prices come from fixed rate tables, as explained in{" "}
-          <Link href="/blog/how-costcalc-uses-ai">
-            how CostCalc uses AI without letting it invent prices
-          </Link>
-          .
+          <Link href="/about#how-it-works">how CostCalc works</Link>.
         </p>
 
         <h2 id="conclusion">Conclusion</h2>

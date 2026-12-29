@@ -226,7 +226,7 @@ export default function AboutPage() {
               <ul className="mt-3 space-y-2 text-sm">
                 {[
                   { label: "All calculators", href: "/all-calculators" },
-                  { label: "How our AI works", href: "/blog/how-costcalc-uses-ai" },
+                  { label: "How our AI works", href: "/about#how-it-works" },
                   { label: "Editorial Policy", href: "/editorial-policy" },
                   { label: "Contact Us", href: "/contact" },
                 ].map((link) => (
