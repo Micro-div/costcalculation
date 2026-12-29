@@ -89,11 +89,6 @@ export default function FivePageWebsiteCostUk() {
               "Additional costs to budget for if you plan to sell online.",
           },
           {
-            label: "What a website really costs in 2026",
-            href: "/blog/website-cost-guide-2026",
-            description: "Budget advice for websites beyond five pages.",
-          },
-          {
             label: "All calculators",
             href: "/all-calculators",
             description: "Compare every project category in one place.",

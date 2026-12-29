@@ -92,9 +92,10 @@ export default function EcommerceWebsiteCostUk() {
               "Get a personalised development range for your online store.",
           },
           {
-            label: "What a website really costs in 2026",
-            href: "/blog/website-cost-guide-2026",
-            description: "Budget advice for websites beyond ecommerce.",
+            label: "5 page website cost in the UK",
+            href: "/blog/5-page-website-cost-uk",
+            description:
+              "Budget advice for standard business websites beyond ecommerce.",
           },
           {
             label: "How CostCalc works",
@@ -532,10 +533,10 @@ export default function EcommerceWebsiteCostUk() {
         <p>
           Avoid paying for advanced subscription systems, loyalty programmes or
           complex automation until you have established a genuine business
-          need. For a wider view of the costs involved in other website
-          projects, read our guide to{" "}
-          <Link href="/blog/website-cost-guide-2026">
-            what a website really costs in 2026
+          need. For a wider view of the costs involved in standard business
+          websites, read our guide to{" "}
+          <Link href="/blog/5-page-website-cost-uk">
+            how much a 5-page website costs in the UK
           </Link>
           .
         </p>

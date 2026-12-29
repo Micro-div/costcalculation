@@ -29,19 +29,6 @@ export const blogPosts: BlogPost[] = [
     featured: true,
   },
   {
-    slug: "website-cost-guide-2026",
-    title: "What a Website Really Costs in 2026",
-    seoTitle: "How Much Does a Website Cost in 2026? A Practical Breakdown",
-    description:
-      "A plain-English guide to website costs in 2026: what changes the price, which extras are worth paying for, and how to budget without guessing.",
-    category: "Web development",
-    publishedAt: "2026-11-12",
-    updatedAt: "2026-12-10",
-    readTime: "8 min read",
-    image: "/web.png",
-    imageAlt: "A laptop showing a modern business website design",
-  },
-  {
     slug: "ecommerce-website-cost-uk",
     title: "How Much Does an Ecommerce Website Cost in the UK?",
     seoTitle: "Ecommerce Website Cost UK: Complete Pricing Guide",

@@ -37,6 +37,11 @@ const nextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      {
+        source: "/blog/website-cost-guide-2026",
+        destination: "/blog",
+        permanent: true,
+      },
     ];
   },
 
