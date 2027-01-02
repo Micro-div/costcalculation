@@ -571,12 +571,13 @@ input[type="number"] {
 
 .image-strip-track {
   display: flex;
-  gap: 1rem;
+  width: max-content;
   animation: scroll-strip 30s linear infinite;
 }
 
 .image-strip-card {
   flex: 0 0 280px;
+  margin-right: 1rem;
   aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
