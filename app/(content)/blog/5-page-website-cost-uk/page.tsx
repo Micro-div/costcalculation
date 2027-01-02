@@ -89,6 +89,12 @@ export default function FivePageWebsiteCostUk() {
               "Additional costs to budget for if you plan to sell online.",
           },
           {
+            label: "Website maintenance cost in the UK",
+            href: "/blog/website-maintenance-cost-uk",
+            description:
+              "Understand ongoing support, hosting and security costs.",
+          },
+          {
             label: "All calculators",
             href: "/all-calculators",
             description: "Compare every project category in one place.",
@@ -578,6 +584,14 @@ export default function FivePageWebsiteCostUk() {
         <p>
           Some maintenance plans already include hosting, security and backups,
           so avoid counting these expenses twice.
+        </p>
+        <p>
+          For a full breakdown of monthly and annual support plans, read our
+          guide to{" "}
+          <Link href="/blog/website-maintenance-cost-uk">
+            website maintenance cost in the UK
+          </Link>
+          .
         </p>
 
         <h2 id="first-year">Realistic First-Year Website Cost Example</h2>

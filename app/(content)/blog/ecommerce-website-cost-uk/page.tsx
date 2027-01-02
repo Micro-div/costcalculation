@@ -98,6 +98,12 @@ export default function EcommerceWebsiteCostUk() {
               "Budget advice for standard business websites beyond ecommerce.",
           },
           {
+            label: "Website maintenance cost in the UK",
+            href: "/blog/website-maintenance-cost-uk",
+            description:
+              "Plan ongoing support, hosting and security costs after launch.",
+          },
+          {
             label: "How CostCalc works",
             href: "/about#how-it-works",
             description: "How estimates stay grounded in fixed pricing tables.",
@@ -502,6 +508,13 @@ export default function EcommerceWebsiteCostUk() {
         <p>
           Your online shop may require security updates, bug fixes, backups and
           occasional technical improvements.
+        </p>
+        <p>
+          For a detailed breakdown, read our guide to{" "}
+          <Link href="/blog/website-maintenance-cost-uk">
+            website maintenance cost in the UK
+          </Link>
+          .
         </p>
 
         <h3>Marketing Expenses</h3>
